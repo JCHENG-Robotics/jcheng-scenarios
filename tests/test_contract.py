@@ -83,9 +83,9 @@ def test_capability_manifest_is_canonical_offline() -> None:
     assert manifest["name"] == "jcheng-scenarios"
     assert manifest["version"] == "0.1.0"
     assert manifest["contract"] == {
-        "interfaces": ">=0.2,<0.3",
+        "interfaces": ">=0.3,<0.4",
         "contract_hash": (
-            "sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c"
+            "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
         ),
         "system_api": ">=0.2,<0.4",
     }
