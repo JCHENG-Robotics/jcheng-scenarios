@@ -10,9 +10,23 @@ All notable changes to this project are documented here. Format based on
 
 - CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
   toolchain.
+- `ore_sorting` provenance, requirement rationales and acceptance wording no
+  longer cite the ArmPi Ultra as the target; the stale "no device profile /
+  local vocabulary" statements now describe the contracted vocabulary and the
+  existing candidate profiles. The scenario stays device-agnostic and no
+  threshold changes because of the pivot.
+- The scenario content hash was regenerated after the declaration cleanup; the
+  snapshot in `docs/SOURCE_OF_TRUTH.md` follows it.
 
 ### Added
 
+- `docs/PLATFORM_PIVOT_20261128.md` applies the approved ecosystem platform
+  pivot (ArmPi Ultra `Frozen`, six-axis PiPER X research target) to the ore
+  scenario, with the per-stage disposition, the blocking unknowns and the
+  follow-ups owned by other repositories. No compatibility or hardware claim is
+  made.
+- A scenario content test keeps `ore_sorting` device-agnostic: no ArmPi,
+  Hiwonder, AgileX or PiPER identifier may appear in the scenario declarations.
 - MIG-02 scenario source of truth: `hashing.py` computes a canonical
   `sha256:` content hash over the scenario profile and its referenced
   declaration documents, with sorted mappings, preserved list order and

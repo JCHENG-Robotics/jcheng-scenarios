@@ -14,9 +14,12 @@ verification: Unverified
 provenance:
   author: JCHENG Robotics
   created: 2026-11-27
-  updated: 2026-11-27
+  updated: 2026-11-28
   source_kind: design
   sources:
+    - kind: internal_design
+      reference: docs/PLATFORM_PIVOT_20261128.md
+      note: Applies the approved platform pivot; the scenario stays device-agnostic.
     - kind: internal_design
       reference: jcheng-perception/docs/ORE_SCENE_UNDERSTANDING.md
       note: Scene-understanding stages, boundaries and the no-fabrication rules.
@@ -37,7 +40,8 @@ consumers:
   - repo: jcheng-devices
     role: >-
       Match abstract device requirements to versioned device capability
-      profiles. The repository is planned; no device profile exists yet.
+      profiles. Candidate profiles exist; none is verified for this scenario
+      and matching has not started.
     integration: Not started
   - repo: jcheng-applications
     role: >-

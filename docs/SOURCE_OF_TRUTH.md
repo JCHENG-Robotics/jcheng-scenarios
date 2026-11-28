@@ -14,7 +14,7 @@
 | `scenario_version` | `0.1.0` | `jcheng-scenarios` |
 | `task_id` | `ore_sorting.task@0.1.0` | `jcheng-scenarios` |
 | `evaluation_id` | `ore_sorting.evaluation@0.1.0` | `jcheng-scenarios` |
-| scenario content hash | `sha256:7cca43d18456f0bc33469ca7b83374160cc3fc3bb1ee3d394c1dfdf834d7a4f6` | `jcheng-scenarios` (derived) |
+| scenario content hash | `sha256:8ce2f5896974ea8ee51764301f1a7e1456b79a63f140e2dc2b78ff1848b5a91e` | `jcheng-scenarios` (derived) |
 | requirements artifact `content_hash` | generated self-hash, printed by the command below | `jcheng-scenarios` (derived) |
 
 `capability_requirements` uses the profile id `ore_sorting.capability_requirements`.

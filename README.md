@@ -118,7 +118,7 @@ or a task acceptance result. Limits are listed in [ACCEPTANCE.md](ACCEPTANCE.md)
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | Future task-specification consumer and orchestrator. |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | Future environment-profile consumer; no asset is generated here. |
 | [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | Future evaluation-specification consumer and report owner. |
-| `jcheng-devices` | L3 | Future device-capability profiles matched against scenario requirements. |
+| `jcheng-devices` | L3 | Offline device library; candidate profiles are matched against scenario requirements without a compatibility claim. |
 | [`.github`](https://github.com/JCHENG-Robotics/.github) | L0 | Governance, documentation standard, repository taxonomy and the [boundary specification](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md). |
 
 ## License
@@ -133,6 +133,7 @@ No `LICENSE` file ships until the organization license review closes; see
 - [SCEN layer](docs/SCEN_LAYER.md)
 - [Scenario model](docs/SCENARIO_MODEL.md)
 - [Source of truth](docs/SOURCE_OF_TRUTH.md)
+- [Platform pivot: ArmPi frozen, six-axis successor](docs/PLATFORM_PIVOT_20261128.md)
 - [Capability matching](docs/CAPABILITY_MATCHING.md)
 - [Evaluation model](docs/EVALUATION_MODEL.md)
 - [Authoring guide](docs/AUTHORING.md)

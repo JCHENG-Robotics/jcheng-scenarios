@@ -110,7 +110,7 @@ Schema 通过不等于安全认证、设备兼容性声明或任务验收结果�
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 未来任务规范消费方与编排方。 |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | 未来环境 Profile 消费方；本仓库不生成仿真资产。 |
 | [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | 未来评测规范消费方与报告归属方。 |
-| `jcheng-devices`（规划中） | — | 未来设备能力 Profile，与场景能力需求做离线匹配。 |
+| `jcheng-devices` | L3 | 离线设备库；候选 Profile 与场景能力需求做离线匹配，不产生兼容性声明。 |
 | [`.github`](https://github.com/JCHENG-Robotics/.github) | L0 | 治理、文档标准与仓库分类。 |
 
 ## 许可证
@@ -124,6 +124,7 @@ Schema 通过不等于安全认证、设备兼容性声明或任务验收结果�
 - [SCEN 层](docs/SCEN_LAYER.md)
 - [场景模型](docs/SCENARIO_MODEL.md)
 - [事实来源](docs/SOURCE_OF_TRUTH.md)
+- [平台转向：冻结 ArmPi，转向六轴后继平台](docs/PLATFORM_PIVOT_20261128.md)
 - [能力匹配](docs/CAPABILITY_MATCHING.md)
 - [评测模型](docs/EVALUATION_MODEL.md)
 - [编写指南](docs/AUTHORING.md)

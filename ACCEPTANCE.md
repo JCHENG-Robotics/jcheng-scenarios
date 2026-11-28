@@ -36,7 +36,7 @@
 
 | Item | Reason | Risk |
 |---|---|---|
-| Device compatibility | No `jcheng-devices` profile exists; the vocabulary is `local_draft`. | A requirement may be unsatisfiable on the ArmPi Ultra; no device claim is made. |
+| Device compatibility | `jcheng-devices` registers candidate profiles and the vocabulary is `contracted`, but no profile is verified for this scenario and matching has not started. | A requirement may be unsatisfiable on any candidate arm; the ArmPi Ultra platform is `Frozen` (see [platform pivot](docs/PLATFORM_PIVOT_20261128.md)) and the six-axis successor is `unverified`. No device claim is made. |
 | Environment dimensions | All values are `design_target`; no workcell was measured. | A real cell may not fit the declared stations or reach. |
 | Task feasibility | No orchestration or motion path has consumed the task specification. | Preconditions may be incomplete or unimplementable. |
 | Evaluation metrics and thresholds | No dataset, baseline or operator-accepted target exists. | No success claim can be made. |
