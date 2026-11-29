@@ -7,9 +7,9 @@ JCHENG Robotics 生态的声明式场景库。它把机器人应用场景——�
 本仓库属于 SCEN 层，位于运行时依赖图之外：没有 ROS 节点、没有 DDS 域、没有设备访问、
 没有任务执行器，也没有通向运动的路径。
 
-> 状态：**实验性**，截至 2026-11-27，v0.1.0。当前只有 `ore_sorting` 一个参考场景；
-> 所有参数都是设计声明，不是测量值；没有任何场景完成设备匹配、被其他仓库加载或
-> 被执行评测。
+> 状态：**实验性**，截至 2026-11-29，v0.1.0。当前有 `ore_sorting`、
+> `reagent_transfer` 与 `merchandise_organizing` 三个已登记场景；所有参数都是
+> 设计声明，不是测量值；没有任何场景完成设备匹配、被其他仓库加载或被执行评测。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ## 范围与边界
@@ -51,7 +51,7 @@ JCHENG Robotics 生态的声明式场景库。它把机器人应用场景——�
 ```text
 jcheng-scenarios/
 ├── capability.yaml            # 准入清单：SCEN 层，无硬件
-├── registry.yaml              # 场景注册表（仅 ore_sorting）
+├── registry.yaml              # 场景注册表（三个场景）
 ├── schemas/                   # 8 份带版本的 JSON Schema
 ├── scenarios/
 │   ├── README.md              # 目录规则与候选场景政策

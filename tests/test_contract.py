@@ -144,12 +144,16 @@ def test_ci_runs_the_repository_gate() -> None:
     assert "bash scripts/check_repo_gate.sh" in text
 
 
-def test_registry_has_only_the_reference_scenario() -> None:
+def test_registry_lists_the_admitted_scenarios() -> None:
     registry = yaml.safe_load((ROOT / "registry.yaml").read_text(encoding="utf-8"))
     ids = [entry["id"] for entry in registry["scenarios"]]
-    assert ids == ["ore_sorting"]
+    assert ids == ["ore_sorting", "reagent_transfer", "merchandise_organizing"]
     shipped = sorted(path.name for path in (ROOT / "scenarios").iterdir() if path.is_dir())
-    assert shipped == ["ore_sorting"]
+    assert shipped == [
+        "merchandise_organizing",
+        "ore_sorting",
+        "reagent_transfer",
+    ]
 
 
 def test_candidate_scenarios_are_not_empty_shells() -> None:
