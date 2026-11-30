@@ -1,30 +1,34 @@
 # Scenario source of truth (MIG-02)
 
-> Status: **Implemented offline** as of 2026-11-28, v0.1.0. One reference
-> scenario (`ore_sorting`) has stable identifiers, source and artifact content
-> hashes, a generated consumer document and a read-only compatibility checker.
-> No consumer repository has been changed and no device, ROS, DDS or hardware
-> path was added.
+> Status: **Implemented offline** as of 2026-11-29, v0.1.0. Three admitted
+> scenarios (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`) have
+> stable identifiers, source and artifact content hashes, generated consumer
+> documents and a read-only compatibility checker. No consumer repository has
+> been changed and no device, ROS, DDS or hardware path was added.
 
 ## 1. Identity
 
-| Field | Current value | Owner |
-|---|---|---|
-| `scenario_id` | `ore_sorting` | `jcheng-scenarios` |
-| `scenario_version` | `0.1.0` | `jcheng-scenarios` |
-| `task_id` | `ore_sorting.task@0.1.0` | `jcheng-scenarios` |
-| `evaluation_id` | `ore_sorting.evaluation@0.1.0` | `jcheng-scenarios` |
-| scenario content hash | `sha256:8ce2f5896974ea8ee51764301f1a7e1456b79a63f140e2dc2b78ff1848b5a91e` | `jcheng-scenarios` (derived) |
-| requirements artifact `content_hash` | generated self-hash, printed by the command below | `jcheng-scenarios` (derived) |
+| `scenario_id` | `scenario_version` | `task_id` | `evaluation_id` | scenario content hash |
+|---|---|---|---|---|
+| `ore_sorting` | `0.1.0` | `ore_sorting.task@0.1.0` | `ore_sorting.evaluation@0.1.0` | `sha256:0a241ce69325c0ca7204954f19c8c38c9b9328d7a722eb96b4929ced4335abf7` |
+| `reagent_transfer` | `0.1.0` | `reagent_transfer.task@0.1.0` | `reagent_transfer.evaluation@0.1.0` | `sha256:3071a213db16d012f6d82eddeff38100f02f83010d15a29d1b9bc4b7ecfb0a9c` |
+| `merchandise_organizing` | `0.1.0` | `merchandise_organizing.task@0.1.0` | `merchandise_organizing.evaluation@0.1.0` | `sha256:767d457a9b3077b1784eb20314c0a8d0d0d7a10ad28496f23aa71e19400bcc49` |
 
-`capability_requirements` uses the profile id `ore_sorting.capability_requirements`.
+The current requirements artifact self-hashes are
+`sha256:8ce2f5896974ea8ee51764301f1a7e1456b79a63f140e2dc2b78ff1848b5a91e`
+(`ore_sorting`), `sha256:d55dc3919803dd4e8d468169fa16d77797226d5ec5a6d8cb004cc2fdfe791d7f`
+(`reagent_transfer`) and
+`sha256:46b6bd408021619cb63a139fd9723179ff23ae6c2a830f6d9972040484e0e177`
+(`merchandise_organizing`). They are generated values, never hand-edited.
+
+`capability_requirements` uses the profile id `<scenario_id>.capability_requirements`.
 Task, evaluation and capability profiles carry the same semantic version as the
 scenario profile; the generator rejects a mismatch instead of choosing one.
 
 The scenario content hash is recomputed, never hand-edited:
 
 ```bash
-jcheng-scenarios requirements ore_sorting --root .
+jcheng-scenarios requirements <scenario_id> --root .
 ```
 
 A change to any declaration changes the hash; a regenerated copy with only a new
@@ -225,7 +229,8 @@ hardware session.
 
 ## 6. Non-goals
 
-- No second scenario, second arm or real-ore grasp.
+- No consumer repository change or contract change; adding a scenario is a
+  catalog declaration only, not a runtime, device or compatibility claim.
 - No consumer repository change and no `jcheng-interfaces` contract change; the
   document is a repository-local v1 format until a second real consumer parses
   it and a proposal is accepted.
@@ -241,4 +246,6 @@ hardware session.
 - [Architecture](ARCHITECTURE.md)
 - [Evaluation model](EVALUATION_MODEL.md)
 - [Reference capability requirements](../scenarios/ore_sorting/capability-requirements.yaml)
+- [Reagent transfer capability requirements](../scenarios/reagent_transfer/capability-requirements.yaml)
+- [Merchandise organizing capability requirements](../scenarios/merchandise_organizing/capability-requirements.yaml)
 - [Registry](../registry.yaml)

@@ -1,0 +1,109 @@
+schema_version: jcheng.scenario.operational_constraints.v1
+id: reagent_transfer.operational_constraints
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: jcheng-system/docs/SAFETY.md
+      note: The system layer owns lease, deadman, limits and the stop latch.
+    - kind: operator_input
+      reference: JCHENG Robotics workspace AGENTS.md
+      note: Per-session operator authorization and the no-e-stop limitation.
+business:
+  - id: throughput_target
+    statement: >-
+      Throughput is not set in v0.1.0. It must be derived from an
+      operator-accepted cycle-time budget before a threshold is declared.
+    verification: Unverified
+  - id: batch_traceability
+    statement: >-
+      Every future run must identify the scenario version, evaluation version
+      and dataset by hash; free-text result claims are not accepted.
+    verification: Unverified
+  - id: batch_definition
+    statement: >-
+      A batch is one presentation of vials in the source rack. Batch size and
+      slot occupancy are not fixed in v0.1.0.
+    verification: Unverified
+  - id: sample_chain_of_custody
+    statement: >-
+      The scenario does not identify samples or assert chain of custody. The
+      laboratory information system owns sample identity and tracking.
+    verification: Unverified
+environment:
+  - id: lighting_variation
+    statement: >-
+      Diffuse laboratory light is assumed. Direct sunlight, hard shadows, glass
+      glare and flicker are outside the declared envelope and must be recorded.
+    verification: Unverified
+  - id: glass_glare
+    statement: >-
+      Transparent and specular vials can confuse the visible observation. The
+      effect on detection, segmentation and upright classification is not
+      characterised.
+    verification: Unverified
+  - id: bench_cleanliness
+    statement: >-
+      A clean, dry bench is assumed before a batch. Liquid residue, dust and
+      debris are outside the declared envelope and are an operator stop reason.
+    verification: Unverified
+  - id: vibration
+    statement: The bench is assumed stationary during a batch; external vibration is not characterised.
+    verification: Unverified
+  - id: human_access
+    statement: >-
+      The operator may enter the cell only when the system layer reports a
+      stopped and de-energised state, following the hardware workflow.
+    verification: Unverified
+risks:
+  - id: pinch_points
+    severity: high
+    description: The arm and gripper create pinch points at the racks and bench.
+    mitigation: >-
+      Keep the arm envelope clear during a supervised run and rely on the
+      system-layer stop path; the platform has no e-stop, brake or
+      self-collision model.
+  - id: dropped_vial
+    severity: high
+    description: >-
+      A dropped vial can break, spill its contents or become a contamination
+      and injury risk.
+    mitigation: >-
+      Record the drop as a failure and stop the run. The operator handles the
+      spill and cleanup; the scenario does not assert sterility, containment or
+      decontamination.
+  - id: cross_contamination
+    severity: medium
+    description: >-
+      A dropped, spilled or touched vial can cross-contaminate the bench or
+      other vials.
+    mitigation: >-
+      End the batch on a visible spill or dropped vial; the laboratory owns
+      cleaning, sterility and sample disposition.
+  - id: stale_scene
+    severity: high
+    description: Acting on an old scene observation can target a moved or absent vial.
+    mitigation: Make freshness a precondition and a failure condition; the system layer remains the runtime authority.
+  - id: rack_collision
+    severity: medium
+    description: The gripper or vial can collide with the rack walls or neighbouring vials.
+    mitigation: >-
+      Keep slots fixed and declare slot pitch; the scenario does not provide a
+      collision model or a grasp plan.
+  - id: cap_loose
+    severity: medium
+    description: A loose cap can detach during transfer.
+    mitigation: >-
+      The operator confirms caps before the run; the scenario does not test or
+      tighten caps and does not claim a leak-free result.
+safety_boundary:
+  statement: >-
+    This profile describes scenario constraints only. Runtime authority, lease,
+    deadman, limits and the stop latch remain in jcheng-system. A scenario
+    constraint is not a safety mechanism, and this repository has no path to
+    motion, devices or DDS.
+  owner: jcheng-system

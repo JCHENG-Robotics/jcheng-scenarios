@@ -1,5 +1,5 @@
 schema_version: jcheng.scenario.registry.v1
-updated: 2026-11-27
+updated: 2026-11-29
 scenarios:
   - id: ore_sorting
     version: 0.1.0
@@ -18,3 +18,37 @@ scenarios:
       - pick-and-place
       - binning
       - mining
+  - id: reagent_transfer
+    version: 0.1.0
+    path: scenarios/reagent_transfer
+    profile: scenario.yaml
+    domain: laboratory
+    delivery: In progress
+    verification: Unverified
+    summary: >-
+      Declarative reagent-transfer bench: move visible vials from a source rack
+      to a destination rack, upright and inside declared slots. It declares the
+      scenario only; it does not execute tasks or command motion.
+    tags:
+      - reagent
+      - laboratory
+      - transfer
+      - vial
+      - pick-and-place
+  - id: merchandise_organizing
+    version: 0.1.0
+    path: scenarios/merchandise_organizing
+    profile: scenario.yaml
+    domain: retail
+    delivery: In progress
+    verification: Unverified
+    summary: >-
+      Declarative retail shelf-organizing workcell: move visible products from a
+      staging cart to declared shelf slots with the front face outward. It
+      declares the scenario only; it does not execute tasks or command motion.
+    tags:
+      - retail
+      - merchandise
+      - shelf
+      - organizing
+      - pick-and-place

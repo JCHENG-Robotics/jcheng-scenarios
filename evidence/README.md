@@ -21,6 +21,7 @@
 | Directory | Scope | Levels |
 |---|---|---|
 | [`20261127_scaffold/`](20261127_scaffold/README.md) | Repository gate and test suite for v0.1.0 | L0, L1 |
+| [`validation_20261129_catalog/`](validation_20261129_catalog/README.md) | Three-scenario catalog expansion: schema validation, declaration/content tests and gate | L0, L1 |
 
 There is no L2–L5 evidence. No consumer integration, evaluation run or hardware
 session exists.

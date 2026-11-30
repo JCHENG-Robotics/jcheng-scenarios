@@ -31,7 +31,11 @@ def test_the_expected_schema_set_ships() -> None:
 def test_shipped_catalog_validates() -> None:
     report = validate_root(ROOT)
     assert report.ok, [issue.to_dict() for issue in report.issues]
-    assert [item.id for item in report.scenarios] == ["ore_sorting"]
+    assert [item.id for item in report.scenarios] == [
+        "ore_sorting",
+        "reagent_transfer",
+        "merchandise_organizing",
+    ]
     assert report.scenarios[0].profiles == 6
 
 

@@ -1,0 +1,144 @@
+schema_version: jcheng.scenario.environment.v1
+id: reagent_transfer.environment
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Environment-profile fields and the design-target basis.
+    - kind: operator_input
+      reference: JCHENG Robotics operator request, 2026-11-29
+      note: The requested laboratory bench layout; no bench or rack was measured.
+basis: design_target
+frames:
+  - name: cell
+    parent: world
+    note: >-
+      Cell frame at the front-centre of the laboratory bench, z=0 on the bench
+      top. Values are design declarations, not measurements.
+  - name: camera_optical
+    parent: cell
+    note: Overhead colour camera optical frame; extrinsic calibration is not provided.
+  - name: robot_base
+    parent: cell
+    note: Arm base frame; the actual mounting offset must be measured for device matching.
+stations:
+  - id: source_rack
+    kind: pick
+    frame: cell
+    pose:
+      x_m: 0.25
+      y_m: 0.20
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.20
+      y_m: 0.12
+    note: >-
+      Source rack holding upright closed vials. Slot pitch and slot positions
+      are design declarations and must be measured on the real bench.
+  - id: destination_rack
+    kind: drop
+    frame: cell
+    pose:
+      x_m: 0.25
+      y_m: -0.20
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.20
+      y_m: 0.12
+    note: >-
+      Destination rack for transferred vials. The task requires each vial to be
+      inside a declared slot and upright.
+  - id: scan_station
+    kind: inspection
+    frame: cell
+    pose:
+      x_m: 0.10
+      y_m: 0.00
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.10
+      y_m: 0.10
+    note: >-
+      Optional staging area for a label or cap check. It is not used by the
+      v0.1.0 task and makes no identity or sterility claim.
+  - id: bench
+    kind: staging
+    frame: cell
+    pose:
+      x_m: 0.00
+      y_m: 0.00
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.80
+      y_m: 0.60
+    note: The declared bench area between the racks; not a grasp target.
+zones:
+  - id: robot_envelope
+    kind: restricted
+    frame: cell
+    description: >-
+      Space swept by the arm. A human inside this zone is a task failure
+      condition and must be handled by the system layer's stop path.
+  - id: operator_zone
+    kind: human
+    frame: cell
+    description: Operator standing area outside the arm envelope.
+  - id: rack_exclusion
+    kind: exclusion
+    frame: cell
+    description: >-
+      Racks are fixed during a batch; the scenario does not permit relocating
+      them or inserting a hand into their footprint.
+  - id: approach_lane
+    kind: approach
+    frame: cell
+    description: >-
+      Declared approach corridor from the operator zone to the racks; it must
+      stay clear of the arm envelope during motion.
+lighting:
+  classes:
+    - normal
+    - bright
+  note: >-
+    Diffuse laboratory lighting is assumed. Direct sunlight, hard shadows,
+    glare from glass vials and flicker are outside the declared envelope and
+    must be recorded if observed.
+surfaces:
+  - id: bench_top
+    material: matte polymer bench liner
+    note: >-
+      Chosen to separate vials and racks from the bench background. Actual
+      colour, texture and reflectance must be verified on the real bench.
+  - id: rack_surface
+    material: anodised aluminium
+    note: Assumed matte; specular highlights from the rack are not characterised.
+  - id: vial_glass
+    material: clear glass or polymer
+    note: >-
+      Transparent and specular; the declared scene observation must not claim a
+      fill level, concentration or contents from the visible image.
+constraints:
+  - id: bench_height
+    statement: The bench top is assumed at 0.90 m above the floor; measure it before device matching.
+    verification: Unverified
+  - id: overhead_clearance
+    statement: At least 0.60 m of clear space above the bench is assumed for the camera and arm.
+    verification: Unverified
+  - id: cell_footprint
+    statement: The declared cell fits within a 0.80 m by 0.60 m footprint, excluding the operator zone.
+    verification: Unverified
+  - id: slot_pitch
+    statement: The rack slots are assumed at a 0.025 m pitch with a 0.015 m vial diameter; both are unmeasured.
+    verification: Unverified
+  - id: fixed_station_pose
+    statement: Stations do not move within a batch; a moved rack invalidates the scene observation.
+    verification: Unverified

@@ -1,0 +1,149 @@
+schema_version: jcheng.scenario.task.v1
+id: merchandise_organizing.task
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Task-specification fields and the declarative boundary.
+    - kind: internal_design
+      reference: jcheng-applications/docs/ARCHITECTURE.md
+      note: Task sequencing and gateway intent submission belong to applications.
+    - kind: operator_input
+      reference: JCHENG Robotics operator request, 2026-11-29
+      note: The requested merchandise-organizing task; no store run exists.
+goal:
+  statement: >-
+    Move every visible product from the staging cart into a declared slot on the
+    display shelf, with the visible front face toward the aisle. Leave no
+    product in the cart. The task is declarative: it does not prescribe joint
+    trajectories, grasp sequencing, planogram matching or retry policy.
+  target_class: product
+  destination: shelf_slot
+preconditions:
+  - id: cell_configured
+    description: The declared stations, frames, cart, shelf and slots match the physical display.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: Requires a measured shelf check before any supervised run.
+  - id: operator_authorization
+    description: A supervising operator authorizes the session before any motion.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: The system layer records per-session authorization; this profile cannot grant it.
+  - id: scene_available
+    description: A fresh, valid scene observation covers the cart, the shelf and the aisle side.
+    predicate: scene.valid == true and scene.stale == false
+    measurable: true
+    verification: Unverified
+  - id: no_human_in_envelope
+    description: No human is inside the robot envelope when the task starts.
+    predicate: count(human inside robot_envelope) == 0
+    measurable: true
+    verification: Unverified
+  - id: slots_declared
+    description: The operator confirms the set of target shelf slots for this batch.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: The scenario uses declared slots, not a store planogram or SKU assignment.
+success_conditions:
+  - id: no_visible_product_in_cart
+    description: No product remains visible in the staging cart at the final scene check.
+    predicate: count(product inside staging_cart) == 0
+    measurable: true
+    verification: Unverified
+    note: A hidden product that is not visible is a known limitation, not a success.
+  - id: products_in_slots
+    description: The number of products inside declared shelf slots is at least the number observed at task start.
+    predicate: count(product inside shelf_slot) >= count(product observed at start)
+    measurable: true
+    verification: Unverified
+  - id: front_face_outward
+    description: Every placed product has its visible front face oriented toward the aisle.
+    predicate: count(product inside shelf_slot and not faces aisle) == 0
+    measurable: true
+    verification: Unverified
+    note: The front-face classification is advisory; it does not read the label or prove an undamaged package.
+  - id: no_product_on_floor
+    description: No product is left on the floor outside the cart and shelf.
+    predicate: count(product supported_by floor) == 0
+    measurable: true
+    verification: Unverified
+failure_conditions:
+  - id: human_in_envelope
+    description: A human enters the robot envelope during the task.
+    predicate: count(human inside robot_envelope) > 0
+    measurable: true
+    verification: Unverified
+    note: The system layer owns the stop path; this condition only classifies the run.
+  - id: scene_stale
+    description: The scene observation exceeds the declared freshness bound before a pick or place.
+    predicate: scene.age_ms > freshness_bound_ms
+    measurable: true
+    verification: Unverified
+  - id: product_dropped
+    description: A product leaves the grasp onto the floor or outside the declared cart and shelf.
+    predicate: count(product supported_by floor) > 0
+    measurable: true
+    verification: Unverified
+  - id: product_damaged
+    description: The operator or the scene observation reports visible packaging damage.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: >-
+      Visible damage is an operator-observable failure; the scenario makes no
+      automatic damage-detection claim.
+  - id: slot_collision
+    description: Two or more products occupy one declared shelf slot.
+    predicate: exists(shelf_slot with count(product inside) > 1)
+    measurable: true
+    verification: Unverified
+  - id: target_unreachable
+    description: No remaining product has an advisory reachable grasp target.
+    predicate: count(reachable product targets) == 0 and count(product inside staging_cart) > 0
+    measurable: true
+    verification: Unverified
+  - id: unrecoverable_motion_fault
+    description: The system layer reports a stop-latch or hardware fault that ends the session.
+    predicate: system.stop_latched == true
+    measurable: true
+    verification: Unverified
+constraints:
+  - id: motion_via_system_only
+    statement: >-
+      Any future motion is submitted as intent through the system gateway and
+      executed only by ExecuteMotion under lease, deadman, limits and the stop
+      latch. This repository never commands motion.
+    verification: Unverified
+  - id: no_sku_or_value_claim
+    statement: >-
+      The task never asserts SKU identity, price, sales rank, customer identity
+      or product value. A visible label or front face is not a SKU read.
+    verification: Unverified
+  - id: no_planogram_claim
+    statement: >-
+      The task places products in operator-declared slots. It does not verify
+      planogram compliance, shelf assignment or store layout.
+    verification: Unverified
+  - id: front_face_outward_only
+    statement: A placed product must face the aisle; product inversion and hiding the front face are failures.
+    verification: Unverified
+  - id: no_shelf_load_claim
+    statement: >-
+      The scenario does not assert shelf load capacity, weight distribution or
+      structural safety. The store owns those checks.
+    verification: Unverified
+out_of_scope:
+  - Grasp sequencing, retries, trajectory generation and idempotent submission belong to jcheng-applications and jcheng-system.
+  - Physical execution, device control and safety enforcement are not implemented by this repository.
+  - SKU identity, price, sales rank, customer analytics and planogram compliance are out of scope.
+  - Shelf load, structural safety and store layout changes are out of scope.
+  - Multi-robot coordination and mobile-base navigation are out of scope for v0.1.0.

@@ -10,11 +10,11 @@ It is a SCEN-layer repository outside the runtime dependency graph: it has no
 ROS node, no DDS domain, no device access, no task executor and no path to
 motion.
 
-> Status: **Experimental** as of 2026-11-27, v0.1.0. One reference scenario
-> (`ore_sorting`) exists; every parameter is a design declaration, not a
-> measurement, and no scenario has been matched to a device, loaded by another
-> repository or evaluated. English canonical; the Chinese README is a
-> translation.
+> Status: **Experimental** as of 2026-11-29, v0.1.0. Three admitted scenarios
+> (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`) exist; every
+> parameter is a design declaration, not a measurement, and no scenario has
+> been matched to a device, loaded by another repository or evaluated. English
+> canonical; the Chinese README is a translation.
 
 ## Scope and boundary
 
@@ -56,12 +56,14 @@ The layer boundaries and consumers are in [docs/SCEN_LAYER.md](docs/SCEN_LAYER.m
 ```text
 jcheng-scenarios/
 ├── capability.yaml            # canonical v1 manifest: offline class, no hardware
-├── registry.yaml              # scenario registry (one entry: ore_sorting)
+├── registry.yaml              # scenario registry (three entries)
 ├── SCHEMA_OWNERSHIP.md        # schema owner, status, consumers, promotion triggers
 ├── schemas/                   # eight versioned JSON Schemas
 ├── scenarios/
 │   ├── README.md              # catalog rules and candidate policy
-│   └── ore_sorting/           # reference scenario (7 YAML documents)
+│   ├── ore_sorting/           # reference scenario (7 YAML documents)
+│   ├── reagent_transfer/      # laboratory transfer scenario (7 YAML documents)
+│   └── merchandise_organizing/ # retail shelf scenario (7 YAML documents)
 ├── src/jcheng_scenarios/      # loader, schema validation, registry, hashing, requirements, compatibility, CLI
 ├── tests/                     # contract, schema, registry, CLI, content, compatibility, boundary, docs
 ├── docs/                      # architecture, layer, model, source of truth, audit, dependencies
@@ -100,8 +102,10 @@ device capability document offline; a pass is never a deployment authorization.
 
 | Claim | Level | Status | Evidence |
 |---|---|---|---|
-| Repository gate, schema validation and link checks | L0 | Verified | [evidence/20261127_scaffold/gate.txt](evidence/20261127_scaffold/gate.txt) |
-| Unit, registry, CLI and content tests | L1 | Verified | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt) |
+| Repository gate, schema validation and link checks | L0 | Verified | [evidence/20261127_scaffold/gate.txt](evidence/20261127_scaffold/gate.txt); [catalog expansion](evidence/validation_20261129_catalog/gate.txt) |
+| Unit, registry, CLI and content tests | L1 | Verified | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt); [catalog expansion](evidence/validation_20261129_catalog/pytest.txt) |
+| Three admitted scenarios validate (3 scenarios, 18 profiles, 0 errors) | L0 | Verified | [evidence/validation_20261129_catalog/](evidence/validation_20261129_catalog/README.md) |
+| Lab and retail scenario content obeys the declaration rules | L1 | Verified | `tests/test_catalog_scenarios.py`; [catalog expansion](evidence/validation_20261129_catalog/pytest.txt) |
 | Scenario loaded by applications, simulation or benchmark | L2–L4 | Not applicable | No integration exists in v0.1.0 |
 | Hardware execution or measurement | L5 | Not applicable | No device or motion path |
 

@@ -1,0 +1,146 @@
+schema_version: jcheng.scenario.semantics.v1
+id: merchandise_organizing.semantics
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Visible-versus-true naming and the forbidden inference list.
+    - kind: operator_input
+      reference: JCHENG Robotics operator request, 2026-11-29
+      note: The requested retail vocabulary; no product was labelled or measured.
+ontology:
+  - id: product
+    label_en: product
+    label_zh: 商品
+    category: target
+    description: >-
+      A packaged item to be placed on the display shelf. The label does not
+      imply its SKU, price, sales rank, customer or economic value.
+  - id: shelf_slot
+    label_en: shelf slot
+    label_zh: 货架位
+    category: receptacle
+    description: A declared position on the display shelf that receives a product.
+  - id: display_shelf
+    label_en: display shelf
+    label_zh: 展示货架
+    category: structure
+    description: Fixed shelf structure holding the declared slots.
+  - id: staging_cart
+    label_en: staging cart
+    label_zh: 理货推车
+    category: receptacle
+    description: Movable cart holding products before they are placed on the shelf.
+  - id: scan_station
+    label_en: scan station
+    label_zh: 扫描工位
+    category: structure
+    description: Optional inspection staging area; unused by the v0.1.0 task.
+  - id: aisle
+    label_en: aisle
+    label_zh: 走道
+    category: structure
+    description: Customer-facing side of the shelf; the declared front-face direction.
+  - id: floor
+    label_en: floor
+    label_zh: 地面
+    category: structure
+    description: Floor outside the cart and shelf; a product here is a dropped product.
+  - id: human
+    label_en: human
+    label_zh: 顾客/操作员
+    category: human
+    description: >-
+      A person, including a customer or the operator. Presence inside the robot
+      envelope is a failure condition and an immediate system-level stop concern.
+attributes:
+  - id: instance_mask
+    applies_to:
+      - product
+    observable: true
+    note: Per-instance visible mask from the perception layer; not a full-object mask.
+  - id: visible_area_px
+    applies_to:
+      - product
+    observable: true
+    note: Visible pixel area only; occlusion changes it.
+  - id: visible_centroid_px
+    applies_to:
+      - product
+    observable: true
+    note: Centroid of the visible mask; explicitly not the true object centroid.
+  - id: visible_extent_px
+    applies_to:
+      - product
+    observable: true
+    note: Bounding extent of the visible mask; not the full package size.
+  - id: detection_confidence
+    applies_to:
+      - product
+    observable: true
+    note: Uncalibrated backend score unless a calibrated backend is declared.
+  - id: upright_state
+    applies_to:
+      - product
+    observable: true
+    note: >-
+      Advisory orientation class derived from the visible image. It is not a
+      measured tilt angle and does not prove the package is undamaged.
+  - id: front_face_visible
+    applies_to:
+      - product
+    observable: true
+    note: >-
+      Advisory visible front-face classification. It does not identify the SKU,
+      read the label or prove the package is undamaged.
+  - id: label_visible
+    applies_to:
+      - product
+    observable: true
+    note: A label is visible; its text, SKU and price are not read by this task.
+relations:
+  - id: adjacent
+    subject:
+      - product
+    object:
+      - product
+    description: Two visible products touch or overlap in the image plane.
+  - id: supported_by
+    subject:
+      - product
+    object:
+      - staging_cart
+      - display_shelf
+      - floor
+    description: The product is supported by the cart, the shelf or the floor.
+  - id: inside
+    subject:
+      - product
+    object:
+      - staging_cart
+      - shelf_slot
+    description: The product is inside the declared cart or slot footprint.
+  - id: faces
+    subject:
+      - product
+    object:
+      - aisle
+    description: The visible product front face is oriented toward the aisle.
+forbidden_inferences:
+  - true_centroid
+  - true_center
+  - full_extent
+  - volume
+  - mass
+  - material_composition
+  - sku_identity
+  - product_value
+  - price
+  - sales_rank
+  - customer_identity
+  - planogram_compliance

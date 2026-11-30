@@ -27,6 +27,35 @@ All notable changes to this project are documented here. Format based on
   made.
 - A scenario content test keeps `ore_sorting` device-agnostic: no ArmPi,
   Hiwonder, AgileX or PiPER identifier may appear in the scenario declarations.
+- `reagent_transfer` laboratory scenario: seven declaration documents for
+  moving visible reagent vials from a source rack to a destination rack,
+  upright and inside declared slots. It adds a laboratory domain, rack
+  environment, visible-vial semantics, task conditions, abstract capability
+  requirements, risks and evaluation metrics. Every value is a design target;
+  no bench, vial, dataset or device exists.
+- `merchandise_organizing` retail scenario: seven declaration documents for
+  moving visible products from a staging cart to declared shelf slots with the
+  front face outward. It adds a retail domain, shelf environment, product
+  semantics, task conditions, abstract capability requirements, risks and
+  evaluation metrics. Every value is a design target; no shelf, product,
+  planogram, dataset or device exists.
+- The registry now lists three admitted scenarios. `tests/test_catalog_scenarios.py`
+  applies the declaration rules (status vocabulary, no core measurement keys,
+  no device identifiers, unset thresholds, no execution plan, safety boundary)
+  to every scenario, and the existing count/registry tests cover the expansion.
+- `docs/SOURCE_OF_TRUTH.md` records all three scenario identities and content
+  hashes; `README.md`, `README.zh-CN.md`, `scenarios/README.md`, `ROADMAP.md`
+  and `ACCEPTANCE.md` describe the three-scenario catalog.
+
+### Changed
+
+- The catalog expansion is declaration-only: no schema, contract, runtime,
+  device, DDS, execution or motion change. The repository version stays
+  `0.1.0` and every scenario remains `In progress` / `Unverified`.
+- The scenario content hashes were recomputed for `ore_sorting` and recorded
+  for the two new scenarios; the requirements artifact hashes are generated,
+  never hand-edited.
+
 - MIG-02 scenario source of truth: `hashing.py` computes a canonical
   `sha256:` content hash over the scenario profile and its referenced
   declaration documents, with sorted mappings, preserved list order and

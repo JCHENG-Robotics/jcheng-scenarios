@@ -84,9 +84,9 @@ def test_capability_manifest_is_canonical_offline() -> None:
     assert manifest["name"] == "jcheng-scenarios"
     assert manifest["version"] == "0.1.0"
     assert manifest["contract"] == {
-        "interfaces": ">=0.2,<0.3",
+        "interfaces": ">=0.3,<0.4",
         "contract_hash": (
-            "sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c"
+            "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
         ),
         "system_api": ">=0.2,<0.4",
     }
@@ -145,12 +145,16 @@ def test_ci_runs_the_repository_gate() -> None:
     assert "bash scripts/check_repo_gate.sh" in text
 
 
-def test_registry_has_only_the_reference_scenario() -> None:
+def test_registry_lists_the_admitted_scenarios() -> None:
     registry = yaml.safe_load((ROOT / "registry.yaml").read_text(encoding="utf-8"))
     ids = [entry["id"] for entry in registry["scenarios"]]
-    assert ids == ["ore_sorting"]
+    assert ids == ["ore_sorting", "reagent_transfer", "merchandise_organizing"]
     shipped = sorted(path.name for path in (ROOT / "scenarios").iterdir() if path.is_dir())
-    assert shipped == ["ore_sorting"]
+    assert shipped == [
+        "merchandise_organizing",
+        "ore_sorting",
+        "reagent_transfer",
+    ]
 
 
 def test_candidate_scenarios_are_not_empty_shells() -> None:
