@@ -10,11 +10,11 @@ It is a SCEN-layer repository outside the runtime dependency graph: it has no
 ROS node, no DDS domain, no device access, no task executor and no path to
 motion.
 
-> Status: **Experimental** as of 2026-11-29, v0.1.0. Three admitted scenarios
+> Status: **Experimental** as of 2026-11-30, v0.1.0. Three admitted scenarios
 > (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`) exist; every
-> parameter is a design declaration, not a measurement, and no scenario has
-> been matched to a device, loaded by another repository or evaluated. English
-> canonical; the Chinese README is a translation.
+> parameter is a design declaration, not a measurement. No scenario is matched
+> to a verified device profile, loaded by another repository or evaluated.
+> English canonical; the Chinese README is a translation.
 
 ## Scope and boundary
 
@@ -73,7 +73,8 @@ jcheng-scenarios/
 
 ## Requirements
 
-- Python 3.10 or newer (CI covers 3.10 and 3.12).
+- Python 3.10 or newer (CI targets 3.12, the Jazzy/Ubuntu 24.04 default
+  toolchain).
 - PyYAML 6.x and jsonschema 4.x; pytest for tests.
 - No ROS distribution, no DDS middleware, no GPU and no robot.
 
@@ -105,6 +106,7 @@ device capability document offline; a pass is never a deployment authorization.
 | Repository gate, schema validation and link checks | L0 | Verified | [evidence/20261127_scaffold/gate.txt](evidence/20261127_scaffold/gate.txt); [catalog expansion](evidence/validation_20261129_catalog/gate.txt) |
 | Unit, registry, CLI and content tests | L1 | Verified | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt); [catalog expansion](evidence/validation_20261129_catalog/pytest.txt) |
 | Three admitted scenarios validate (3 scenarios, 18 profiles, 0 errors) | L0 | Verified | [evidence/validation_20261129_catalog/](evidence/validation_20261129_catalog/README.md) |
+| Requirements artifact and offline compatibility matching | L1 | Verified | `tests/test_requirements.py`, `tests/test_compatibility.py` |
 | Lab and retail scenario content obeys the declaration rules | L1 | Verified | `tests/test_catalog_scenarios.py`; [catalog expansion](evidence/validation_20261129_catalog/pytest.txt) |
 | Scenario loaded by applications, simulation or benchmark | L2–L4 | Not applicable | No integration exists in v0.1.0 |
 | Hardware execution or measurement | L5 | Not applicable | No device or motion path |

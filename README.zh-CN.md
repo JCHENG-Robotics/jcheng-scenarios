@@ -7,9 +7,10 @@ JCHENG Robotics 生态的声明式场景库。它把机器人应用场景——�
 本仓库属于 SCEN 层，位于运行时依赖图之外：没有 ROS 节点、没有 DDS 域、没有设备访问、
 没有任务执行器，也没有通向运动的路径。
 
-> 状态：**实验性**，截至 2026-11-29，v0.1.0。当前有 `ore_sorting`、
+> 状态：**实验性**，截至 2026-11-30，v0.1.0。当前有 `ore_sorting`、
 > `reagent_transfer` 与 `merchandise_organizing` 三个已登记场景；所有参数都是
-> 设计声明，不是测量值；没有任何场景完成设备匹配、被其他仓库加载或被执行评测。
+> 设计声明，不是测量值。没有任何场景匹配到已验证的设备描述、被其他仓库加载
+> 或被执行评测。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ## 范围与边界
@@ -65,7 +66,7 @@ jcheng-scenarios/
 
 ## 环境要求
 
-- Python 3.10 或更新版本（CI 覆盖 3.10 与 3.12）。
+- Python 3.10 或更新版本（CI 仅针对 3.12，即 Jazzy/Ubuntu 24.04 默认工具链）。
 - PyYAML 6.x 与 jsonschema 4.x；测试使用 pytest。
 - 不需要 ROS 发行版、DDS 中间件、GPU 或机器人。
 
@@ -94,6 +95,8 @@ bash scripts/check_repo_gate.sh
 |---|---|---|---|
 | 仓库门禁、Schema 校验与链接检查 | L0 | Verified | [evidence/20261127_scaffold/gate.txt](evidence/20261127_scaffold/gate.txt) |
 | 单元、注册表、CLI 与内容测试 | L1 | Verified | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt) |
+| 三个已登记场景通过校验（3 场景、18 个 profile、0 错误） | L0 | Verified | [evidence/validation_20261129_catalog/](evidence/validation_20261129_catalog/README.md) |
+| requirements 文档与离线兼容性匹配 | L1 | Verified | `tests/test_requirements.py`、`tests/test_compatibility.py` |
 | 被 applications、simulation 或 benchmark 加载 | L2–L4 | Not applicable | v0.1.0 没有集成 |
 | 硬件执行或测量 | L5 | Not applicable | 没有设备或运动路径 |
 

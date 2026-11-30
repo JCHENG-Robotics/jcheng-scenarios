@@ -1,9 +1,10 @@
 # Acceptance report
 
-> Status: **pass** as of 2026-11-29 for v0.1.0.
+> Status: **pass** as of 2026-11-30 for v0.1.0.
 > Operator: automated ZCode session. Reviewer: pending.
-> Scope: repository structure, schema validity and offline catalog validation only
-> (three admitted scenarios).
+> Scope: repository structure, schema validity, offline catalog validation
+> (three admitted scenarios), hashing, the requirements artifact and offline
+> compatibility matching.
 > No motion command was sent; the repository has no device, DDS or executor path.
 
 ## 1. Gates
@@ -13,7 +14,8 @@
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | [evidence/validation_20261129_catalog/gate.txt](evidence/validation_20261129_catalog/gate.txt) |
 | Catalog validation | `jcheng-scenarios validate --root .` | L0 | pass | [evidence/validation_20261129_catalog/validate.txt](evidence/validation_20261129_catalog/validate.txt) |
 | No-hardware / no-DDS boundary | `python3 -m pytest -q tests/test_no_hardware.py` | L0 | pass | [evidence/validation_20261129_catalog/pytest.txt](evidence/validation_20261129_catalog/pytest.txt) |
-| Unit and registry tests | `python3 -m pytest -q` | L1 | pass | [evidence/validation_20261129_catalog/pytest.txt](evidence/validation_20261129_catalog/pytest.txt) |
+| Unit and registry tests | `python3 -m pytest -q` | L1 | pass — 155 tests (local run 2026-11-30) | `tests/` |
+| Requirements / compatibility | `jcheng-scenarios requirements`; `compatibility` | L1 | pass | `tests/test_requirements.py`, `tests/test_compatibility.py` |
 | Documentation links | `python3 -m pytest -q tests/test_docs.py` | L0 | pass | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt) |
 | Mock integration | Not applicable | L2 | Not applicable | No consumer exists in v0.1.0 |
 | Mock end-to-end | Not applicable | L3 | Not applicable | No runtime exists in v0.1.0 |
@@ -31,13 +33,16 @@
 | The CLI returns deterministic exit codes and a machine-readable report. | L1 | `tests/test_cli.py` |
 | The catalog contains no hardware, DDS, device or execution tokens in code or scenario data. | L0 | `tests/test_no_hardware.py` |
 | Scenario content declares no measurements, thresholds or compatibility results. | L1 | `tests/test_scenario_content.py`, `tests/test_catalog_scenarios.py` |
+| The scenario content hash is canonical and excludes generation timestamps. | L1 | `tests/test_hashing.py`; `docs/SOURCE_OF_TRUTH.md` |
+| The requirements artifact carries the identifiers, content hash, capabilities and task constraints, and rejects inconsistent source documents. | L1 | `tests/test_requirements.py` |
+| Offline compatibility matching reports unknown, missing, parameter, version and hash mismatches as errors and never marks a scenario deployable. | L1 | `tests/test_compatibility.py` |
 | Root and `docs/` relative links resolve. | L0 | `tests/test_docs.py` |
 
 ## 3. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Device compatibility | `jcheng-devices` registers candidate profiles and the vocabulary is `contracted`, but no profile is verified for this scenario and matching has not started. | A requirement may be unsatisfiable on any candidate arm; the ArmPi Ultra platform is `Frozen` (see [platform pivot](docs/PLATFORM_PIVOT_20261128.md)) and the six-axis successor is `unverified`. No device claim is made. |
+| Device compatibility | `jcheng-devices` registers candidate profiles and the vocabulary is `contracted`, but no profile is verified for any scenario; the offline matcher only reports unknown/satisfied/unsatisfied against a supplied capability document. | A requirement may be unsatisfiable on any candidate arm; the ArmPi Ultra platform is `Frozen` (see [platform pivot](docs/PLATFORM_PIVOT_20261128.md)) and the six-axis successor is `unverified`. No device claim is made. |
 | Environment dimensions | All values are `design_target`; no workcell was measured. | A real cell may not fit the declared stations or reach. |
 | Task feasibility | No orchestration or motion path has consumed the task specification. | Preconditions may be incomplete or unimplementable. |
 | Evaluation metrics and thresholds | No dataset, baseline or operator-accepted target exists. | No success claim can be made. |
@@ -64,7 +69,7 @@
 
 | Role | Name | Date | Result |
 |---|---|---|---|
-| Operator | automated ZCode session | 2026-11-29 | pass at L0/L1 |
+| Operator | automated ZCode session | 2026-11-30 | pass at L0/L1 |
 | Reviewer | pending | — | pending |
 
 ## 6. Machine-readable report
