@@ -1,0 +1,149 @@
+schema_version: jcheng.scenario.environment.v1
+id: merchandise_organizing.environment
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Environment-profile fields and the design-target basis.
+    - kind: operator_input
+      reference: JCHENG Robotics operator request, 2026-11-29
+      note: The requested retail shelf layout; no shelf, cart or product was measured.
+basis: design_target
+frames:
+  - name: cell
+    parent: world
+    note: >-
+      Cell frame at the front-centre of the display shelf, z=0 on the floor.
+      Values are design declarations, not measurements.
+  - name: camera_optical
+    parent: cell
+    note: Colour camera optical frame; extrinsic calibration is not provided.
+  - name: robot_base
+    parent: cell
+    note: Arm base frame; the actual mounting offset must be measured for device matching.
+stations:
+  - id: staging_cart
+    kind: pick
+    frame: cell
+    pose:
+      x_m: 0.25
+      y_m: 0.25
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.35
+      y_m: 0.25
+    note: >-
+      Staging cart holding loose products. Cart height, product layout and
+      orientation are design declarations and must be measured.
+  - id: shelf_slot
+    kind: drop
+    frame: cell
+    pose:
+      x_m: 0.30
+      y_m: -0.25
+      z_m: 0.60
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.12
+      y_m: 0.10
+    note: >-
+      A representative display-shelf slot. Shelf heights, slot pitch and
+      per-slot positions are design declarations, not measured planogram data.
+  - id: scan_station
+    kind: inspection
+    frame: cell
+    pose:
+      x_m: 0.10
+      y_m: 0.00
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.15
+      y_m: 0.15
+    note: >-
+      Optional staging area for a label or front-face check. It is not used by
+      the v0.1.0 task and makes no SKU-identity claim.
+  - id: aisle
+    kind: staging
+    frame: cell
+    pose:
+      x_m: 0.55
+      y_m: -0.25
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.30
+      y_m: 0.60
+    note: The customer-facing side of the shelf; not a grasp or drop target.
+zones:
+  - id: robot_envelope
+    kind: restricted
+    frame: cell
+    description: >-
+      Space swept by the arm. A human inside this zone is a task failure
+      condition and must be handled by the system layer's stop path.
+  - id: customer_zone
+    kind: human
+    frame: cell
+    description: >-
+      Customer and operator area beyond the declared enclosure. A person inside
+      the robot envelope is a failure condition.
+  - id: shelf_exclusion
+    kind: exclusion
+    frame: cell
+    description: >-
+      The display shelf is fixed during a batch; the scenario does not permit
+      relocating it or inserting a hand into the shelf footprint.
+  - id: approach_lane
+    kind: approach
+    frame: cell
+    description: >-
+      Declared approach corridor from the customer zone to the shelf; it must
+      stay clear of the arm envelope during motion.
+lighting:
+  classes:
+    - normal
+    - bright
+  note: >-
+    Retail display lighting is assumed, including bright and glossy packaging.
+    Direct sunlight, hard shadows, reflections and flicker are outside the
+    declared envelope and must be recorded if observed.
+surfaces:
+  - id: shelf_surface
+    material: powder-coated steel
+    note: >-
+      Assumed matte; actual colour, texture and reflectance must be verified on
+      the real shelf.
+  - id: cart_surface
+    material: polymer cart tray
+    note: Assumed matte; not measured.
+  - id: packaging
+    material: printed carton and polymer film
+    note: >-
+      Packaging varies by product. Specular film, transparent windows and
+      printed labels can confuse the visible observation; not characterised.
+constraints:
+  - id: shelf_height
+    statement: The highest declared slot is assumed at 1.20 m above the floor; measure it before device matching.
+    verification: Unverified
+  - id: shelf_depth
+    statement: The display shelf is assumed 0.35 m deep; the actual depth and back panel are unmeasured.
+    verification: Unverified
+  - id: slot_pitch
+    statement: Shelf slots are assumed at a 0.15 m pitch with 0.12 m by 0.10 m footprints; both are unmeasured.
+    verification: Unverified
+  - id: cell_footprint
+    statement: The declared cell fits within a 1.00 m by 0.80 m footprint, excluding the customer zone.
+    verification: Unverified
+  - id: overhead_clearance
+    statement: At least 0.60 m of clear space in front of the shelf is assumed for the arm and camera.
+    verification: Unverified
+  - id: fixed_station_pose
+    statement: Stations do not move within a batch; a moved cart or shelf invalidates the scene observation.
+    verification: Unverified

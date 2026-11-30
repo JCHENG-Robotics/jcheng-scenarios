@@ -1,0 +1,110 @@
+schema_version: jcheng.scenario.operational_constraints.v1
+id: merchandise_organizing.operational_constraints
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: jcheng-system/docs/SAFETY.md
+      note: The system layer owns lease, deadman, limits and the stop latch.
+    - kind: operator_input
+      reference: JCHENG Robotics workspace AGENTS.md
+      note: Per-session operator authorization and the no-e-stop limitation.
+business:
+  - id: throughput_target
+    statement: >-
+      Throughput is not set in v0.1.0. It must be derived from an
+      operator-accepted cycle-time budget before a threshold is declared.
+    verification: Unverified
+  - id: batch_traceability
+    statement: >-
+      Every future run must identify the scenario version, evaluation version
+      and dataset by hash; free-text result claims are not accepted.
+    verification: Unverified
+  - id: batch_definition
+    statement: >-
+      A batch is one presentation of products in the staging cart and one
+      declared set of target shelf slots. Batch size is not fixed in v0.1.0.
+    verification: Unverified
+  - id: planogram_ownership
+    statement: >-
+      The store owns the planogram, SKU assignment and shelf layout. The
+      scenario uses operator-declared slots and does not verify planogram
+      compliance.
+    verification: Unverified
+environment:
+  - id: lighting_variation
+    statement: >-
+      Retail display lighting is assumed. Direct sunlight, hard shadows,
+      reflections and flicker are outside the declared envelope and must be
+      recorded.
+    verification: Unverified
+  - id: packaging_reflections
+    statement: >-
+      Glossy film, transparent windows and printed labels can confuse the
+      visible observation. Their effect on detection, segmentation and
+      front-face classification is not characterised.
+    verification: Unverified
+  - id: customer_traffic
+    statement: >-
+      Customers may pass outside the declared enclosure. A person inside the
+      robot envelope is an operator stop reason and a task failure.
+    verification: Unverified
+  - id: vibration
+    statement: The cart and shelf are assumed stationary during a batch; external vibration is not characterised.
+    verification: Unverified
+  - id: human_access
+    statement: >-
+      The operator may enter the cell only when the system layer reports a
+      stopped and de-energised state, following the hardware workflow.
+    verification: Unverified
+risks:
+  - id: pinch_points
+    severity: high
+    description: The arm and gripper create pinch points at the cart and shelf.
+    mitigation: >-
+      Keep the arm envelope clear during a supervised run and rely on the
+      system-layer stop path; the platform has no e-stop, brake or
+      self-collision model.
+  - id: customer_in_envelope
+    severity: high
+    description: A customer or operator can enter the arm envelope in a public display area.
+    mitigation: >-
+      Declare a customer exclusion zone and an operator stop reason; the system
+      layer remains the runtime authority. The scenario cannot enforce access.
+  - id: product_damage
+    severity: medium
+    description: A product can be crushed, torn or scuffed during grasp or placement.
+    mitigation: >-
+      Record visible damage as a failure and stop the batch; the scenario does
+      not assert damage detection or a force limit.
+  - id: product_dropped
+    severity: medium
+    description: A product can be dropped between the cart and the shelf.
+    mitigation: Record the drop as a failure; never count it as a successful placement.
+  - id: slot_collision
+    severity: medium
+    description: Two products can be placed in one slot or collide with a neighbour.
+    mitigation: >-
+      Declare slot pitch and occupancy; the scenario does not provide a
+      collision model or a grasp plan.
+  - id: stale_scene
+    severity: high
+    description: Acting on an old scene observation can target a moved or absent product.
+    mitigation: Make freshness a precondition and a failure condition; the system layer remains the runtime authority.
+  - id: shelf_overload
+    severity: low
+    description: Repeated placement can exceed the shelf load or destabilise the display.
+    mitigation: >-
+      The scenario does not assert shelf load capacity. The store owns the
+      structural check and a batch limit is not set in v0.1.0.
+safety_boundary:
+  statement: >-
+    This profile describes scenario constraints only. Runtime authority, lease,
+    deadman, limits and the stop latch remain in jcheng-system. A scenario
+    constraint is not a safety mechanism, and this repository has no path to
+    motion, devices or DDS.
+  owner: jcheng-system

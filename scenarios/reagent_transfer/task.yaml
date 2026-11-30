@@ -1,0 +1,145 @@
+schema_version: jcheng.scenario.task.v1
+id: reagent_transfer.task
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Task-specification fields and the declarative boundary.
+    - kind: internal_design
+      reference: jcheng-applications/docs/ARCHITECTURE.md
+      note: Task sequencing and gateway intent submission belong to applications.
+    - kind: operator_input
+      reference: JCHENG Robotics operator request, 2026-11-29
+      note: The requested reagent-transfer task; no bench run exists.
+goal:
+  statement: >-
+    Transfer every visible reagent vial from the source rack into a declared
+    slot of the destination rack, keeping each vial upright. Leave no vial in
+    the source rack. The task is declarative: it does not prescribe joint
+    trajectories, grasp sequencing, liquid handling or retry policy.
+  target_class: reagent_vial
+  destination: destination_rack
+preconditions:
+  - id: cell_configured
+    description: The declared stations, frames, racks and slots match the physical bench.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: Requires a measured bench check before any supervised run.
+  - id: operator_authorization
+    description: A supervising operator authorizes the session before any motion.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: The system layer records per-session authorization; this profile cannot grant it.
+  - id: scene_available
+    description: A fresh, valid scene observation covers both racks and the bench.
+    predicate: scene.valid == true and scene.stale == false
+    measurable: true
+    verification: Unverified
+  - id: no_human_in_envelope
+    description: No human is inside the robot envelope when the task starts.
+    predicate: count(human inside robot_envelope) == 0
+    measurable: true
+    verification: Unverified
+  - id: caps_closed
+    description: The operator confirms that every visible vial is closed and capped before the run.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: A visual check is not a sterility or leak test; an open or damaged vial is handled by the operator.
+success_conditions:
+  - id: no_visible_vial_in_source
+    description: No reagent vial remains visible in the source rack at the final scene check.
+    predicate: count(reagent_vial inside source_rack) == 0
+    measurable: true
+    verification: Unverified
+    note: A hidden vial that is not visible is a known limitation, not a success.
+  - id: vials_in_destination
+    description: The number of vials inside the destination rack is at least the number observed at task start.
+    predicate: count(reagent_vial inside destination_rack) >= count(reagent_vial observed at start)
+    measurable: true
+    verification: Unverified
+  - id: vials_upright
+    description: Every transferred vial is classified as upright by the scene observation.
+    predicate: count(reagent_vial inside destination_rack and not upright) == 0
+    measurable: true
+    verification: Unverified
+    note: The upright classification is advisory and does not prove the cap is sealed.
+  - id: no_vial_on_bench
+    description: No reagent vial is left loose on the bench outside both racks.
+    predicate: count(reagent_vial supported_by bench) == 0
+    measurable: true
+    verification: Unverified
+failure_conditions:
+  - id: human_in_envelope
+    description: A human enters the robot envelope during the task.
+    predicate: count(human inside robot_envelope) > 0
+    measurable: true
+    verification: Unverified
+    note: The system layer owns the stop path; this condition only classifies the run.
+  - id: scene_stale
+    description: The scene observation exceeds the declared freshness bound before a pick or place.
+    predicate: scene.age_ms > freshness_bound_ms
+    measurable: true
+    verification: Unverified
+  - id: vial_dropped
+    description: A vial leaves the grasp outside both rack footprints.
+    predicate: count(reagent_vial supported_by bench) > 0 and count(reagent_vial inside source_rack or destination_rack) < count at start
+    measurable: true
+    verification: Unverified
+  - id: vial_tilted
+    description: A transferred vial is classified as not upright in a destination slot.
+    predicate: count(reagent_vial inside destination_rack and not upright) > 0
+    measurable: true
+    verification: Unverified
+  - id: visible_spill
+    description: The operator or the scene observation reports a visible liquid spill or wet patch.
+    predicate: null
+    measurable: false
+    verification: Unverified
+    note: >-
+      A liquid spill is an operator-observable failure, not a claimed automatic
+      detection. The scenario asserts no sterility or contamination result.
+  - id: target_unreachable
+    description: No remaining vial has an advisory reachable grasp target.
+    predicate: count(reachable vial targets) == 0 and count(reagent_vial inside source_rack) > 0
+    measurable: true
+    verification: Unverified
+  - id: unrecoverable_motion_fault
+    description: The system layer reports a stop-latch or hardware fault that ends the session.
+    predicate: system.stop_latched == true
+    measurable: true
+    verification: Unverified
+constraints:
+  - id: motion_via_system_only
+    statement: >-
+      Any future motion is submitted as intent through the system gateway and
+      executed only by ExecuteMotion under lease, deadman, limits and the stop
+      latch. This repository never commands motion.
+    verification: Unverified
+  - id: no_reagent_claim
+    statement: >-
+      The task never asserts reagent identity, concentration, sterility,
+      contamination, mass or value. A visible label or cap colour is not an
+      assay.
+    verification: Unverified
+  - id: upright_transfer_only
+    statement: A vial is transferred upright; inverting, opening or pouring is out of scope.
+    verification: Unverified
+  - id: no_liquid_handling
+    statement: >-
+      Aspiration, dispensing, capping and uncapping are out of scope. A dropped
+      or spilled vial ends the task and is handed to the operator.
+    verification: Unverified
+out_of_scope:
+  - Grasp sequencing, retries, trajectory generation and idempotent submission belong to jcheng-applications and jcheng-system.
+  - Physical execution, device control and safety enforcement are not implemented by this repository.
+  - Reagent identity, concentration, sterility, contamination, mass and economic value are out of scope.
+  - Liquid aspiration, dispensing, capping/uncapping and sample tracking are out of scope.
+  - Multi-robot coordination and mobile-base navigation are out of scope for v0.1.0.

@@ -1,6 +1,7 @@
 # Scenario catalog
 
-> Status: **v1** as of 2026-11-27. One admitted scenario: `ore_sorting`.
+> Status: **v1** as of 2026-11-29. Three admitted scenarios: `ore_sorting`,
+> `reagent_transfer` and `merchandise_organizing`.
 
 ## Rules
 
@@ -22,11 +23,15 @@
 | ID | Domain | Version | Delivery | Verification | Summary |
 |---|---|---|---|---|---|
 | `ore_sorting` | mining | 0.1.0 | In progress | Unverified | Separate ore from gangue on a pick surface and place ore in a bin |
+| `reagent_transfer` | laboratory | 0.1.0 | In progress | Unverified | Move visible vials from a source rack to a destination rack, upright and inside declared slots |
+| `merchandise_organizing` | retail | 0.1.0 | In progress | Unverified | Move visible products from a staging cart to declared shelf slots with the front face outward |
 
 ## Candidates (not admitted)
 
 `shopping_mall`, `warehouse` and `manufacturing` are roadmap candidates. They
-have no directory and no registry entry. See [ROADMAP.md](../ROADMAP.md).
+have no directory and no registry entry. `merchandise_organizing` is the
+admitted retail slice; `shopping_mall` remains a broader service candidate. See
+[ROADMAP.md](../ROADMAP.md).
 
 ## Adding a scenario
 
@@ -44,3 +49,5 @@ bash scripts/check_repo_gate.sh
 - [Authoring guide](../docs/AUTHORING.md)
 - [Registry](../registry.yaml)
 - [Reference scenario](ore_sorting/scenario.yaml)
+- [Reagent transfer scenario](reagent_transfer/scenario.yaml)
+- [Merchandise organizing scenario](merchandise_organizing/scenario.yaml)

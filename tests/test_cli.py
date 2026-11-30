@@ -16,14 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_validate_succeeds(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["validate", "--root", str(ROOT)]) == 0
     output = capsys.readouterr().out
-    assert "validated 1 scenario(s), 6 profile(s), 0 errors" in output
+    assert "validated 3 scenario(s), 18 profile(s), 0 errors" in output
 
 
 def test_validate_json_report(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["validate", "--root", str(ROOT), "--json"]) == 0
     report = json.loads(capsys.readouterr().out)
     assert report["result"] == "pass"
-    assert report["counts"] == {"errors": 0, "profiles": 6, "scenarios": 1}
+    assert report["counts"] == {"errors": 0, "profiles": 18, "scenarios": 3}
     assert report["scenarios"][0]["id"] == "ore_sorting"
 
 

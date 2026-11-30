@@ -1,0 +1,125 @@
+schema_version: jcheng.scenario.capability_requirements.v1
+id: merchandise_organizing.capability_requirements
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-11-29
+  updated: 2026-11-29
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/CAPABILITY_MATCHING.md
+      note: Abstract requirement vocabulary and the matching boundary.
+    - kind: internal_design
+      reference: docs/EVALUATION_MODEL.md
+      note: Visible versus true data and the no-fabrication rules.
+    - kind: operator_input
+      reference: JCHENG Robotics operator request, 2026-11-29
+      note: The requested merchandise-organizing task; no device fact or measurement exists.
+matching_status: Not started
+vocabulary_status: contracted
+device_requirements:
+  - id: arm_reach
+    capability: manipulation.arm.reach_m
+    role: arm
+    interface: arm.position_control
+    threshold: {op: ">=", value: 0.70, unit: m}
+    requirement: ">= 0.70 m from the robot base to every declared shelf slot"
+    basis: design_target
+    rationale: >-
+      Covers the staging cart and the highest declared slot at 1.20 m in the
+      declared 1.00 m by 0.80 m cell. The value is a scenario requirement, not a
+      measured capability of any candidate arm.
+    verification: Unverified
+  - id: arm_payload
+    capability: manipulation.arm.payload_kg
+    role: arm
+    interface: arm.position_control
+    threshold: {op: ">=", value: 0.50, unit: kg}
+    requirement: ">= 0.50 kg at the declared reach"
+    basis: design_target
+    rationale: >-
+      A planning allowance for one packaged product plus gripper. No product
+      mass has been measured and no arm payload is claimed.
+    verification: Unverified
+  - id: gripper_aperture
+    capability: manipulation.gripper.aperture_m
+    role: gripper
+    interface: end_effector.position_control
+    threshold: {op: ">=", value: 0.06, unit: m}
+    requirement: ">= 0.06 m clear aperture"
+    basis: design_target
+    rationale: >-
+      A planning allowance for a representative package width. The product
+      size distribution is unmeasured and may invalidate this requirement.
+    verification: Unverified
+  - id: arm_dof
+    capability: manipulation.arm.dof
+    role: arm
+    interface: arm.position_control
+    threshold: {op: ">=", value: 4, unit: joints}
+    requirement: ">= 4 independently commanded joints"
+    basis: design_target
+    rationale: >-
+      Four joints is the task minimum for approaching a shelf slot and
+      releasing a product with its front face outward. The requirement is not
+      raised without a task analysis.
+    verification: Unverified
+  - id: camera_resolution
+    capability: sensing.camera.resolution_px
+    role: camera
+    interface: sensor.rgb_stream
+    requirement: ">= 640 x 480 colour, fixed view covering the cart, shelf and aisle side"
+    basis: design_target
+    rationale: >-
+      A minimum declaration for visible products, slot occupancy and the
+      advisory front-face classification. It is not a validated accuracy claim.
+    verification: Unverified
+algorithm_requirements:
+  - id: instance_segmentation
+    capability: perception.instance_segmentation
+    owner: jcheng-perception
+    requirement: Separate visible products in the staging cart and on the display shelf.
+    basis: design_target
+    rationale: >-
+      The task needs per-product identity for success accounting; a bounding
+      box alone cannot support per-instance counts.
+    verification: Unverified
+  - id: scene_state
+    capability: perception.scene_state
+    owner: jcheng-perception
+    requirement: >-
+      Per-instance IDs, visible geometry, slot occupancy, front-face and upright
+      classifications, validity, freshness and explicit unknowns, with no
+      fabricated 3D fields.
+    basis: design_target
+    rationale: The task conditions reference scene validity, freshness and advisory orientation.
+    verification: Unverified
+  - id: reachability
+    capability: perception.reachability
+    owner: jcheng-perception
+    requirement: An advisory reachable or unreachable assessment per visible product.
+    basis: design_target
+    rationale: The target_unreachable failure condition needs an explicit assessment rather than a guess.
+    verification: Unverified
+interface_requirements:
+  - id: system_motion
+    owner: jcheng-system
+    requirement: >-
+      Any motion is submitted as intent and executed only by ExecuteMotion
+      under lease, deadman, limits and the stop latch.
+    note: This repository has no runtime client and never publishes intent.
+  - id: perception_scene
+    owner: jcheng-perception
+    requirement: >-
+      Scene observations are advisory and carry validity, freshness and
+      unknown fields; they never become motion authority.
+    note: A cross-repository scene contract must be proposed to jcheng-interfaces before consumers rely on it.
+  - id: device_matching
+    owner: jcheng-devices
+    requirement: >-
+      Device profiles declare capabilities using the same versioned vocabulary
+      as this profile, enabling offline compatibility checks.
+    note: >-
+      Candidate device profiles exist; no profile is verified for this scenario
+      and matching has not started.
