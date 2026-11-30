@@ -10,12 +10,12 @@
 
 | `scenario_id` | `scenario_version` | `task_id` | `evaluation_id` | scenario content hash |
 |---|---|---|---|---|
-| `ore_sorting` | `0.1.0` | `ore_sorting.task@0.1.0` | `ore_sorting.evaluation@0.1.0` | `sha256:d79dae2fbb766fd3b0a1a3a0aa4220ea3936ecf52a957241bab7ee81e25d00e5` |
+| `ore_sorting` | `0.1.0` | `ore_sorting.task@0.1.0` | `ore_sorting.evaluation@0.1.0` | `sha256:0a241ce69325c0ca7204954f19c8c38c9b9328d7a722eb96b4929ced4335abf7` |
 | `reagent_transfer` | `0.1.0` | `reagent_transfer.task@0.1.0` | `reagent_transfer.evaluation@0.1.0` | `sha256:3071a213db16d012f6d82eddeff38100f02f83010d15a29d1b9bc4b7ecfb0a9c` |
 | `merchandise_organizing` | `0.1.0` | `merchandise_organizing.task@0.1.0` | `merchandise_organizing.evaluation@0.1.0` | `sha256:767d457a9b3077b1784eb20314c0a8d0d0d7a10ad28496f23aa71e19400bcc49` |
 
 The current requirements artifact self-hashes are
-`sha256:36151275ad230d021e187d44447bfcd028267a8573916d2bcd127e43501e8e5f`
+`sha256:8ce2f5896974ea8ee51764301f1a7e1456b79a63f140e2dc2b78ff1848b5a91e`
 (`ore_sorting`), `sha256:d55dc3919803dd4e8d468169fa16d77797226d5ec5a6d8cb004cc2fdfe791d7f`
 (`reagent_transfer`) and
 `sha256:46b6bd408021619cb63a139fd9723179ff23ae6c2a830f6d9972040484e0e177`

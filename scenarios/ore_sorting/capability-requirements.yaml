@@ -4,9 +4,12 @@ version: 0.1.0
 provenance:
   author: JCHENG Robotics
   created: 2026-11-27
-  updated: 2026-11-27
+  updated: 2026-11-28
   source_kind: design
   sources:
+    - kind: internal_design
+      reference: docs/PLATFORM_PIVOT_20261128.md
+      note: Freezes the previous platform and names the unverified six-axis successor.
     - kind: internal_design
       reference: jcheng-perception/docs/ORE_SCENE_UNDERSTANDING.md
       note: Perception capabilities and the advisory-only output boundary.
@@ -25,7 +28,8 @@ device_requirements:
     basis: design_target
     rationale: >-
       Covers the pick surface and both bins in the declared 0.80 m cell. The
-      value is a scenario requirement, not a measured ArmPi Ultra capability.
+      value is a scenario requirement, not a measured capability of any
+      candidate arm.
     verification: Unverified
   - id: arm_payload
     capability: manipulation.arm.payload_kg
@@ -34,7 +38,9 @@ device_requirements:
     threshold: {op: ">=", value: 0.20, unit: kg}
     requirement: ">= 0.20 kg at the declared reach"
     basis: design_target
-    rationale: A planning allowance for one rock plus gripper. No rock mass has been measured.
+    rationale: >-
+      A planning allowance for one rock plus gripper. No rock mass and no
+      measured arm payload exist for the current candidate.
     verification: Unverified
   - id: gripper_aperture
     capability: manipulation.gripper.aperture_m
@@ -44,8 +50,9 @@ device_requirements:
     requirement: ">= 0.04 m"
     basis: design_target
     rationale: >-
-      Declared for a representative ore size. The actual size distribution of
-      the target batch is not measured and may invalidate this requirement.
+      Declared for a representative ore size. The target batch size
+      distribution is unmeasured, and no end-effector profile is registered for
+      the candidate arm, so aperture matching stays unknown.
     verification: Unverified
   - id: arm_dof
     capability: manipulation.arm.dof
@@ -54,7 +61,10 @@ device_requirements:
     threshold: {op: ">=", value: 4, unit: joints}
     requirement: ">= 4 independently commanded joints"
     basis: design_target
-    rationale: Enough freedom to approach a target on the pick mat and release over a bin.
+    rationale: >-
+      Four joints is the task minimum for approaching the pick mat and
+      releasing over a bin. The six-axis candidate exceeds it; the requirement
+      is not raised to six without a task analysis.
     verification: Unverified
   - id: camera_resolution
     capability: sensing.camera.resolution_px
@@ -108,4 +118,7 @@ interface_requirements:
     requirement: >-
       Device profiles declare capabilities using the same versioned vocabulary
       as this profile, enabling offline compatibility checks.
-    note: The repository is planned; the vocabulary is local until a contract review.
+    note: >-
+      Device profiles are registered in jcheng-devices and the vocabulary is
+      contracted. No candidate profile is verified for this scenario, and
+      matching has not started.

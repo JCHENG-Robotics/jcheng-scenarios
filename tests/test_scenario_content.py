@@ -110,8 +110,24 @@ def test_every_profile_is_design_provenance(documents: dict[str, dict]) -> None:
         provenance = document["provenance"]
         assert provenance["source_kind"] == "design", name
         assert provenance["created"] == "2026-11-27"
-        assert provenance["updated"] == "2026-11-27"
+        assert provenance["updated"] >= provenance["created"], name
         assert provenance["sources"]
+
+
+def test_scenario_declarations_name_no_device() -> None:
+    """A scenario is matched against a device profile; it never embeds one.
+
+    The ArmPi Ultra platform was frozen on 2026-11-28 and the successor is a
+    candidate, so naming either in a declaration would pin the scenario to a
+    device the catalog cannot verify. See docs/PLATFORM_PIVOT_20261128.md.
+    """
+
+    markers = ("armpi", "hiwonder", "agilex", "piper")
+    problems = []
+    for name in PROFILE_FILES:
+        text = (SCENARIO / name).read_text(encoding="utf-8").lower()
+        problems.extend(f"{name}: {marker!r}" for marker in markers if marker in text)
+    assert not problems, "device identifiers belong in jcheng-devices, not the scenario:\n" + "\n".join(problems)
 
 
 def test_task_references_exist(documents: dict[str, dict]) -> None:

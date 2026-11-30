@@ -58,7 +58,11 @@ candidates.
 2. **M3 (v0.3.x) — device capability matching.** Define the versioned
    capability vocabulary shared with `jcheng-devices` and implement an offline
    match report. Prerequisites: a device-profile schema proposal and an
-   accepted vocabulary version.
+   accepted vocabulary version. The ArmPi Ultra platform was frozen on
+   2026-11-28 and the candidate six-axis successor profile is `unverified`:
+   until reach, payload, end-effector and camera facts are measured, a match
+   report must keep those requirements `unknown`, never `satisfied`
+   ([platform pivot](docs/PLATFORM_PIVOT_20261128.md)).
 
 ## Out of scope
 

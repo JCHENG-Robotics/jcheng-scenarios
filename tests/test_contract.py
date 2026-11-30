@@ -28,6 +28,7 @@ REQUIRED = (
     "docs/SCEN_LAYER.md",
     "docs/SCENARIO_MODEL.md",
     "docs/SOURCE_OF_TRUTH.md",
+    "docs/PLATFORM_PIVOT_20261128.md",
     "docs/CAPABILITY_MATCHING.md",
     "docs/EVALUATION_MODEL.md",
     "docs/AUTHORING.md",
