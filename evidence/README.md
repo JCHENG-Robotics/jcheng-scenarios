@@ -1,6 +1,6 @@
 # Evidence
 
-> Status: **offline scaffold evidence only** as of 2026-11-27.
+> Status: **offline evidence only** as of 2026-12-01.
 
 ## Policy
 
@@ -22,9 +22,11 @@
 |---|---|---|
 | [`20261127_scaffold/`](20261127_scaffold/README.md) | Repository gate and test suite for v0.1.0 | L0, L1 |
 | [`validation_20261129_catalog/`](validation_20261129_catalog/README.md) | Three-scenario catalog expansion: schema validation, declaration/content tests and gate | L0, L1 |
+| [`integration_20261201_reagent_pick_place/`](integration_20261201_reagent_pick_place/README.md) | Cross-repository task record linking the 2026-12-01 lab-bench tray pick/place to `reagent_transfer`; declarations, hash and consumer states unchanged | L0, L1 |
 
-There is no L2–L5 evidence. No consumer integration, evaluation run or hardware
-session exists.
+There is no L2–L5 evidence in this repository. No scenario consumer
+integration, evaluation run or hardware session is recorded here; the
+2026-12-01 task record only links external evidence and does not promote it.
 
 ## Naming
 
