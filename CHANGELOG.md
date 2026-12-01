@@ -6,6 +6,15 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- Laboratory pick/place task record (2026-12-01):
+  `evidence/integration_20261201_reagent_pick_place/` links the PiPER
+  fixed-cell tray pick/place work to `reagent_transfer` and to the owning
+  system/perception evidence. It is a cross-repository task record, not a
+  scenario result: the seven declarations, registry, content hash and all
+  consumer states are unchanged, and the scenario remains `Unverified`.
+
 ### Changed
 
 - CI targets Python 3.12 only, matching the Jazzy/Ubuntu 24.04 default
