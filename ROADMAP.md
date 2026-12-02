@@ -1,10 +1,11 @@
 # jcheng-scenarios roadmap
 
-> Status: **v0.1.0** as of 2026-11-30. The registry, eight schemas and the
+> Status: **v0.1.0** as of 2026-12-02. The registry, eight schemas and the
 > offline validator are complete for the three admitted scenarios; canonical
 > hashing, the requirements artifact and offline compatibility matching pass.
 > Nothing is integrated with another repository and no scenario has been
-> evaluated.
+> evaluated; the 2026-12-01 lab pick/place task record only links external
+> system/perception evidence to `reagent_transfer`.
 
 ## Current state
 
@@ -17,7 +18,7 @@
 | Canonical scenario content hash and requirements artifact | Complete (2026-11-28) | Verified (L1) | `hashing.py`, `requirements.py`; `tests/test_hashing.py`, `tests/test_requirements.py` |
 | Offline requirements/device-capability compatibility report | Complete (2026-11-28) | Verified (L1); no verified device profile | `compatibility.py`; `tests/test_compatibility.py` |
 | `ore_sorting` reference scenario (7 YAML documents) | In progress | Unverified | [scenarios/ore_sorting/](scenarios/ore_sorting/scenario.yaml) |
-| `reagent_transfer` laboratory scenario (7 YAML documents) | In progress | Unverified | [scenarios/reagent_transfer/](scenarios/reagent_transfer/scenario.yaml) |
+| `reagent_transfer` laboratory scenario (7 YAML documents) | In progress | Unverified | [scenarios/reagent_transfer/](scenarios/reagent_transfer/scenario.yaml); linked task record [evidence/integration_20261201_reagent_pick_place/](evidence/integration_20261201_reagent_pick_place/README.md) |
 | `merchandise_organizing` retail scenario (7 YAML documents) | In progress | Unverified | [scenarios/merchandise_organizing/](scenarios/merchandise_organizing/scenario.yaml) |
 | Applications / simulation / benchmark integration | Not started | Unverified | `scenario.yaml` consumer rows |
 | Evaluation thresholds or results | Not started | Unverified | `evaluation.yaml` metrics are `not_set` |
