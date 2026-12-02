@@ -1,9 +1,9 @@
 # Acceptance report
 
-> Status: **pass** as of 2026-11-30 for v0.1.0.
+> Status: **pass** as of 2026-12-02 for v0.1.0.
 > Operator: automated ZCode session. Reviewer: pending.
 > Scope: repository structure, schema validity, offline catalog validation
-> (three admitted scenarios), hashing, the requirements artifact and offline
+> (three admitted scenarios), hashing, the requirements artifact, offline
 > compatibility matching.
 > No motion command was sent; the repository has no device, DDS or executor path.
 
@@ -37,12 +37,14 @@
 | The requirements artifact carries the identifiers, content hash, capabilities and task constraints, and rejects inconsistent source documents. | L1 | `tests/test_requirements.py` |
 | Offline compatibility matching reports unknown, missing, parameter, version and hash mismatches as errors and never marks a scenario deployable. | L1 | `tests/test_compatibility.py` |
 | Root and `docs/` relative links resolve. | L0 | `tests/test_docs.py` |
+| The 2026-12-01 lab-bench tray pick/place task record points to the owning system/perception evidence and leaves `reagent_transfer` `Unverified` with an unchanged content hash. | L0 | `evidence/integration_20261201_reagent_pick_place/README.md`, `pytest.txt`, `gate.txt` |
 
 ## 3. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
 | Device compatibility | `jcheng-devices` registers candidate profiles and the vocabulary is `contracted`, but no profile is verified for any scenario; the offline matcher only reports unknown/satisfied/unsatisfied against a supplied capability document. | A requirement may be unsatisfiable on any candidate arm; the ArmPi Ultra platform is `Frozen` (see [platform pivot](docs/PLATFORM_PIVOT_20261128.md)) and the six-axis successor is `unverified`. No device claim is made. |
+| Lab pick/place as scenario compliance | The recorded task used a tray and printed frame, not the declared vials/racks; it is one supervised trial, not a repeatability or metrology result. | Do not read the task record as `reagent_transfer` acceptance or as L2–L5 evidence in this repository. |
 | Environment dimensions | All values are `design_target`; no workcell was measured. | A real cell may not fit the declared stations or reach. |
 | Task feasibility | No orchestration or motion path has consumed the task specification. | Preconditions may be incomplete or unimplementable. |
 | Evaluation metrics and thresholds | No dataset, baseline or operator-accepted target exists. | No success claim can be made. |

@@ -10,10 +10,14 @@ It is a SCEN-layer repository outside the runtime dependency graph: it has no
 ROS node, no DDS domain, no device access, no task executor and no path to
 motion.
 
-> Status: **Experimental** as of 2026-11-30, v0.1.0. Three admitted scenarios
+> Status: **Experimental** as of 2026-12-02, v0.1.0. Three admitted scenarios
 > (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`) exist; every
 > parameter is a design declaration, not a measurement. No scenario is matched
-> to a verified device profile, loaded by another repository or evaluated.
+> to a verified device profile, loaded by another repository or evaluated. A
+> 2026-12-01 lab-bench tray pick/place task record is linked to
+> `reagent_transfer` from `evidence/integration_20261201_reagent_pick_place/`;
+> it is external cross-repository evidence, not a scenario result, and it
+> changes no declaration or consumer state.
 > English canonical; the Chinese README is a translation.
 
 ## Scope and boundary
