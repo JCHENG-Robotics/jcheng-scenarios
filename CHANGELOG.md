@@ -6,6 +6,14 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-03
+
+### Fixed
+
+- `capability.yaml` declared `system_api: ">=0.2,<0.4"`, which excludes the
+  current system API version `0.1.0`. Corrected to `>=0.1,<0.2` (REVR-01 C-01).
+  No scenario declaration, schema, content hash or runtime behaviour changed.
+
 ### Added
 
 - Laboratory pick/place task record (2026-12-01):
