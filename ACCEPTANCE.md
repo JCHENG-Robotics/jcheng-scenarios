@@ -5,7 +5,8 @@
 > Operator: automated ZCode session. Reviewer: pending.
 > Scope: repository structure, schema validity, offline catalog validation
 > (three admitted scenarios), hashing, the requirements artifact, offline
-> compatibility matching.
+> compatibility matching and the 2026-12-01 cross-repository task record for
+> `reagent_transfer` (a record, not a scenario result).
 > No motion command was sent; the repository has no device, DDS or executor path.
 
 ## 1. Gates
@@ -59,6 +60,10 @@
   or a task acceptance result.
 - `ore_sorting`, `reagent_transfer` and `merchandise_organizing` are design
   declarations, not customer workcells or measured production scenarios.
+- The 2026-12-01 cross-repository tray pick/place record links `reagent_transfer`
+  to the PiPER work, but it is a task/implementation record: the scenario
+  declarations, content hash and consumer states are unchanged, and
+  `reagent_transfer` remains `Unverified` and `In progress`.
 - The semantic profiles deliberately forbid the true-measurement fields
   (`true_centroid`, `full_extent`, `volume`, `mass`, `material_composition`) and
   scenario-specific identity/value fields. Their absence is a design rule, not
