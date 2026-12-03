@@ -88,7 +88,7 @@ def test_capability_manifest_is_canonical_offline() -> None:
         "contract_hash": (
             "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
         ),
-        "system_api": ">=0.2,<0.4",
+        "system_api": ">=0.1,<0.2",
     }
     assert manifest["safety"] == {
         "class": "offline",
