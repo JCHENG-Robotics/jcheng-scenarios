@@ -1,7 +1,8 @@
 # jcheng-scenarios roadmap
 
-> Status: **v0.1.0** as of 2026-12-02. The registry, eight schemas and the
-> offline validator are complete for the three admitted scenarios; canonical
+> Status: **v0.1.1** as of 2026-12-03; catalog version `0.1.0`. The registry,
+> eight schemas and the offline validator are complete for the three admitted
+> scenarios; canonical
 > hashing, the requirements artifact and offline compatibility matching pass.
 > Nothing is integrated with another repository and no scenario has been
 > evaluated; the 2026-12-01 lab pick/place task record only links external
