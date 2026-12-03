@@ -1,6 +1,6 @@
 # Acceptance report
 
-> Status: **pass** as of 2026-12-02 for the v0.1.0 evidence set; v0.1.1 reuses
+> Status: **pass** as of 2026-12-03 for the v0.1.0 evidence set; v0.1.1 reuses
 > that evidence.
 > Operator: automated ZCode session. Reviewer: pending.
 > Scope: repository structure, schema validity, offline catalog validation
@@ -16,7 +16,7 @@
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | [evidence/validation_20261129_catalog/gate.txt](evidence/validation_20261129_catalog/gate.txt) |
 | Catalog validation | `jcheng-scenarios validate --root .` | L0 | pass | [evidence/validation_20261129_catalog/validate.txt](evidence/validation_20261129_catalog/validate.txt) |
 | No-hardware / no-DDS boundary | `python3 -m pytest -q tests/test_no_hardware.py` | L0 | pass | [evidence/validation_20261129_catalog/pytest.txt](evidence/validation_20261129_catalog/pytest.txt) |
-| Unit and registry tests | `python3 -m pytest -q` | L1 | pass — 155 tests (local run 2026-11-30) | `tests/` |
+| Unit and registry tests | `python3 -m pytest -q` | L1 | pass — 155 tests (local run 2026-12-03) | `tests/` |
 | Requirements / compatibility | `jcheng-scenarios requirements`; `compatibility` | L1 | pass | `tests/test_requirements.py`, `tests/test_compatibility.py` |
 | Documentation links | `python3 -m pytest -q tests/test_docs.py` | L0 | pass | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt) |
 | Mock integration | Not applicable | L2 | Not applicable | No consumer exists in v0.1.0 |
