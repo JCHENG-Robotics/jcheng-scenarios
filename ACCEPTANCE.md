@@ -1,6 +1,7 @@
 # Acceptance report
 
-> Status: **pass** as of 2026-12-02 for v0.1.0.
+> Status: **pass** as of 2026-12-02 for the v0.1.0 evidence set; v0.1.1 reuses
+> that evidence.
 > Operator: automated ZCode session. Reviewer: pending.
 > Scope: repository structure, schema validity, offline catalog validation
 > (three admitted scenarios), hashing, the requirements artifact, offline

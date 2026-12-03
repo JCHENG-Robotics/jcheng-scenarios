@@ -19,6 +19,7 @@ REQUIRED = (
     "CHANGELOG.md",
     "ACCEPTANCE.md",
     "VERSION",
+    "CATALOG_VERSION",
     "LICENSE-REVIEW.md",
     "SCHEMA_OWNERSHIP.md",
     "capability.yaml",
@@ -64,9 +65,11 @@ def test_version_matches_package_manifest_and_catalog() -> None:
     profile = yaml.safe_load(
         (ROOT / "scenarios" / "ore_sorting" / "scenario.yaml").read_text(encoding="utf-8")
     )
-    assert version == __version__ == manifest["version"] == "0.1.0"
-    assert {entry["version"] for entry in registry["scenarios"]} == {version}
-    assert profile["version"] == version
+    catalog_version = (ROOT / "CATALOG_VERSION").read_text(encoding="utf-8").strip()
+    assert version == __version__ == manifest["version"] == "0.1.1"
+    assert catalog_version == "0.1.0"
+    assert {entry["version"] for entry in registry["scenarios"]} == {catalog_version}
+    assert profile["version"] == catalog_version
 
 
 def test_capability_manifest_is_canonical_offline() -> None:
@@ -82,7 +85,7 @@ def test_capability_manifest_is_canonical_offline() -> None:
     }
     assert manifest["schema_version"] == 1
     assert manifest["name"] == "jcheng-scenarios"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.1.1"
     assert manifest["contract"] == {
         "interfaces": ">=0.3,<0.4",
         "contract_hash": (

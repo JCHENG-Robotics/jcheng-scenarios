@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jcheng-scenarios"
-version = "0.1.0"
+version = "0.1.1"
 description = "Declarative SCEN scenario catalog for the JCHENG Robotics ecosystem"
 readme = "README.md"
 requires-python = ">=3.10"
