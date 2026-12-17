@@ -1,0 +1,89 @@
+schema_version: jcheng.scenario.semantics.v1
+id: fixed_cell_transfer.semantics
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-12-17
+  updated: 2026-12-17
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Visible-versus-true naming and the forbidden inference list.
+    - kind: operator_input
+      reference: JCHENG Robotics 生态 v1.0 计划执行书, 2026-12-17
+      note: Independent reference observation for seated, edge-only and slipped-after-release classes.
+ontology:
+  - id: transfer_object
+    label_en: transfer object
+    label_zh: 转移物件
+    category: target
+    description: >-
+      The named part to be transferred. The label does not imply material,
+      durability, tolerance or value.
+  - id: placement_fixture
+    label_en: placement fixture
+    label_zh: 落座治具
+    category: receptacle
+    description: Fixed locating fixture that defines the seated reference position.
+  - id: pick_station
+    label_en: pick station
+    label_zh: 取料位
+    category: structure
+    description: Fixed surface holding the part before transfer.
+  - id: human
+    label_en: human
+    label_zh: 操作员
+    category: human
+    description: A person; presence inside the arm envelope is a failure condition and a system-level stop concern.
+attributes:
+  - id: instance_mask
+    applies_to:
+      - transfer_object
+    observable: true
+    note: Per-instance visible mask; not a full-object mask.
+  - id: visible_centroid_px
+    applies_to:
+      - transfer_object
+    observable: true
+    note: Centroid of the visible mask; explicitly not the true object centroid.
+  - id: side_view_present
+    applies_to:
+      - transfer_object
+      - placement_fixture
+    observable: true
+    note: Whether an independent side or secondary view exists for the seat verdict.
+  - id: observation_confidence
+    applies_to:
+      - transfer_object
+      - placement_fixture
+    observable: true
+    note: Uncalibrated score unless a calibrated backend is declared.
+relations:
+  - id: supported_by
+    subject:
+      - transfer_object
+    object:
+      - pick_station
+      - placement_fixture
+    description: The part is supported by a declared station surface.
+  - id: inside
+    subject:
+      - transfer_object
+    object:
+      - placement_fixture
+    description: The part is fully inside the declared fixture seat envelope.
+  - id: adjacent
+    subject:
+      - transfer_object
+    object:
+      - placement_fixture
+    description: The part touches the fixture edge without full seating.
+forbidden_inferences:
+  - true_centroid
+  - true_center
+  - full_extent
+  - volume
+  - mass
+  - material_composition
+  - economic_value

@@ -151,9 +151,10 @@ def test_ci_runs_the_repository_gate() -> None:
 def test_registry_lists_the_admitted_scenarios() -> None:
     registry = yaml.safe_load((ROOT / "registry.yaml").read_text(encoding="utf-8"))
     ids = [entry["id"] for entry in registry["scenarios"]]
-    assert ids == ["ore_sorting", "reagent_transfer", "merchandise_organizing"]
+    assert ids == ["ore_sorting", "reagent_transfer", "merchandise_organizing", "fixed_cell_transfer"]
     shipped = sorted(path.name for path in (ROOT / "scenarios").iterdir() if path.is_dir())
     assert shipped == [
+        "fixed_cell_transfer",
         "merchandise_organizing",
         "ore_sorting",
         "reagent_transfer",

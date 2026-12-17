@@ -35,6 +35,7 @@ def test_shipped_catalog_validates() -> None:
         "ore_sorting",
         "reagent_transfer",
         "merchandise_organizing",
+        "fixed_cell_transfer",
     ]
     assert report.scenarios[0].profiles == 6
 

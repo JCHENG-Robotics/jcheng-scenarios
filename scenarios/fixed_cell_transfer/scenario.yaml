@@ -1,0 +1,56 @@
+schema_version: jcheng.scenario.profile.v1
+id: fixed_cell_transfer
+version: 0.1.0
+title: Fixed-cell single-part transfer
+domain: assembly
+summary: >-
+  A single-arm fixed workcell that picks one named part from a fixed pick
+  station, transfers it and seats it in a locating fixture, releases it and
+  retreats. Declarative only: no execution plan and no measured result.
+delivery: In progress
+verification: Unverified
+provenance:
+  author: JCHENG Robotics
+  created: 2026-12-17
+  updated: 2026-12-17
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Declarative scenario structure and authoring rules.
+    - kind: internal_design
+      reference: jcheng-benchmark/docs/BENCHMARK_PROTOCOL.md
+      note: Pre-registered evaluation and provenance-labelled reporting boundary.
+    - kind: operator_input
+      reference: JCHENG Robotics 生态 v1.0 计划执行书, 2026-12-17
+      note: First supervised fixed-cell acceptance task; site values remain unconfirmed.
+profiles:
+  environment: environment.yaml
+  semantics: semantics.yaml
+  task: task.yaml
+  capability_requirements: capability-requirements.yaml
+  operational_constraints: operational-constraints.yaml
+  evaluation: evaluation.yaml
+consumers:
+  - repo: jcheng-devices
+    role: Match abstract device requirements to a versioned device capability snapshot.
+    integration: Not started
+  - repo: jcheng-applications
+    role: Parse the task specification and orchestrate intent through the system gateway.
+    integration: Not started
+  - repo: jcheng-simulation
+    role: Load the environment description as a simulated workcell in a future milestone.
+    integration: Not started
+  - repo: jcheng-benchmark
+    role: Run the frozen evaluation suite over recorded or synthetic data.
+    integration: Not started
+  - repo: jcheng-perception
+    role: Provide advisory observations for seat, alignment and edge-only failure classes.
+    integration: Not started
+boundaries:
+  - This repository defines scenarios; it is not a runtime task executor.
+  - It does not join DDS, start ROS 2 nodes or publish control intent.
+  - It does not access real hardware or issue motion commands.
+  - It does not name or claim compatibility with any device model.
+  - Scenario constraints never replace the system layer's runtime safety mechanism.
+  - Unverified parameters, metrics and device compatibility are labelled, never asserted as fact.
