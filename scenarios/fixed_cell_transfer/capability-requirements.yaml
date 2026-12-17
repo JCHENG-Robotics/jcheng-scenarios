@@ -1,0 +1,100 @@
+schema_version: jcheng.scenario.capability_requirements.v1
+id: fixed_cell_transfer.capability_requirements
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-12-17
+  updated: 2026-12-17
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/CAPABILITY_MATCHING.md
+      note: Abstract capability vocabulary and the separate device-matching step.
+    - kind: operator_input
+      reference: JCHENG Robotics 生态 v1.0 计划执行书, 2026-12-17
+      note: Requirements are design targets; no device compatibility is claimed here.
+matching_status: Not started
+vocabulary_status: contracted
+device_requirements:
+  - id: arm_reach
+    capability: manipulation.arm.reach_m
+    role: arm
+    interface: arm.position_control
+    threshold: {op: ">=", value: 0.35, unit: m}
+    requirement: ">= 0.35 m from the robot base to the pick station and fixture centres"
+    basis: design_target
+    rationale: >-
+      Covers the declared 0.80 m cell. This is a scenario requirement, not a
+      measured capability of any candidate arm.
+    verification: Unverified
+  - id: arm_payload
+    capability: manipulation.arm.payload_kg
+    role: arm
+    interface: arm.position_control
+    threshold: {op: ">=", value: 0.20, unit: kg}
+    requirement: ">= 0.20 kg at the declared reach"
+    basis: design_target
+    rationale: A planning allowance for one part plus gripper; no part mass or measured arm payload exists yet.
+    verification: Unverified
+  - id: gripper_aperture
+    capability: manipulation.gripper.aperture_m
+    role: gripper
+    interface: end_effector.position_control
+    threshold: {op: ">=", value: 0.04, unit: m}
+    requirement: ">= 0.04 m"
+    basis: design_target
+    rationale: Declared for a representative part size; the named part size is site-confirmed and currently unknown.
+    verification: Unverified
+  - id: arm_dof
+    capability: manipulation.arm.dof
+    role: arm
+    interface: arm.position_control
+    threshold: {op: ">=", value: 4, unit: joints}
+    requirement: ">= 4 independently commanded joints"
+    basis: design_target
+    rationale: Minimum for approaching the pick station, seating the part and retreating.
+    verification: Unverified
+  - id: camera_resolution
+    capability: sensing.camera.resolution_px
+    role: camera
+    interface: sensor.rgb_stream
+    requirement: ">= 640 x 480 colour, fixed mount covering pick station and fixture"
+    basis: design_target
+    rationale: Minimum declaration for visible observation; not a validated accuracy claim.
+    verification: Unverified
+algorithm_requirements:
+  - id: seat_observation
+    capability: perception.seat_observation
+    owner: jcheng-perception
+    requirement: >-
+      Report seated, edge-only, slipped-after-release and unknown classes with
+      observation validity, freshness and explicit unknown fields.
+    basis: design_target
+    rationale: The task failure conditions need separable physical verdict classes.
+    verification: Unverified
+  - id: independent_reference
+    capability: perception.independent_reference
+    owner: jcheng-perception
+    requirement: Provide a declared reference measurement independent of the algorithm verdict.
+    basis: design_target
+    rationale: Success must be judged by an independent reference, not the controller's own report.
+    verification: Unverified
+interface_requirements:
+  - id: system_motion
+    owner: jcheng-system
+    requirement: >-
+      Any motion is submitted as intent and executed only by ExecuteMotion
+      under lease, deadman, limits and the stop latch.
+    note: This repository has no runtime client and never publishes intent.
+  - id: perception_observation
+    owner: jcheng-perception
+    requirement: >-
+      Observations are advisory and carry validity, freshness and unknown
+      fields; they never become motion authority.
+    note: A cross-repository observation contract must be proposed to jcheng-interfaces before consumers rely on it.
+  - id: device_matching
+    owner: jcheng-devices
+    requirement: >-
+      Device profiles declare capabilities using the same versioned vocabulary
+      as this profile, enabling offline compatibility checks.
+    note: Device snapshots are owned by jcheng-devices; matching has not started.

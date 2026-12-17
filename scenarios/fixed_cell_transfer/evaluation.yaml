@@ -1,0 +1,81 @@
+schema_version: jcheng.scenario.evaluation.v1
+id: fixed_cell_transfer.evaluation
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-12-17
+  updated: 2026-12-17
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: jcheng-benchmark/docs/BENCHMARK_PROTOCOL.md
+      note: Pre-registered suites, provenance-limited reports and immutable results.
+    - kind: operator_input
+      reference: JCHENG Robotics 生态 v1.0 计划执行书, 2026-12-17
+      note: Trial denominator, success semantics and failure classes remain to be frozen on site.
+metrics:
+  - id: task_success_rate
+    definition: >-
+      Fraction of started formal supervised trials judged success by the
+      independent reference after release and after retreat within frozen tolerances.
+    unit: ratio
+    direction: higher_is_better
+    threshold: null
+    threshold_status: not_set
+    verification: Unverified
+  - id: edge_only_rate
+    definition: Fraction of started formal trials whose part rests only on the fixture edge.
+    unit: ratio
+    direction: lower_is_better
+    threshold: null
+    threshold_status: not_set
+    verification: Unverified
+  - id: slipped_after_release_rate
+    definition: Fraction of started formal trials with post-release displacement outside tolerance.
+    unit: ratio
+    direction: lower_is_better
+    threshold: null
+    threshold_status: not_set
+    verification: Unverified
+  - id: unknown_verdict_rate
+    definition: Fraction of started formal trials with insufficient or conflicting physical evidence.
+    unit: ratio
+    direction: lower_is_better
+    threshold: null
+    threshold_status: not_set
+    verification: Unverified
+  - id: seat_placement_error_m
+    definition: Distance between the independent reference seat position and the fixture reference position.
+    unit: m
+    direction: lower_is_better
+    threshold: null
+    threshold_status: not_set
+    verification: Unverified
+test_protocol:
+  levels:
+    - L0
+    - L1
+    - L2
+    - L3
+    - L4
+    - L5
+  data_sources:
+    - synthetic
+    - mock
+    - recorded
+    - simulation
+    - hardware
+  rules:
+    - Synthetic, mock, simulation, replay, pilot and historical results are reported separately and never as formal hardware validation.
+    - A formal trial starts counted once registered with a continuous trial ID; started trials always enter the denominator.
+    - Unknown physical verdicts are never counted as success.
+    - A failed bound stays failed; a rerun creates a new report and never overwrites the old one.
+    - Thresholds, tolerances, measurement uncertainty and stopping rules are frozen by the owner and independent QA before the formal batch.
+    - Evaluation execution belongs to jcheng-benchmark; this repository only declares the specification.
+    - Hardware evaluation requires per-session operator authorization and a linked evidence path.
+reporting:
+  owner: jcheng-benchmark
+  note: >-
+    Reports must record the scenario version, evaluation version, protocol
+    version, candidate manifest hash, data-source class, dataset hash, operator
+    and date. This repository ships no result.

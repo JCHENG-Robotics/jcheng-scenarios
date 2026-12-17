@@ -1,0 +1,76 @@
+schema_version: jcheng.scenario.operational_constraints.v1
+id: fixed_cell_transfer.operational_constraints
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-12-17
+  updated: 2026-12-17
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: jcheng-system/docs/SAFETY.md
+      note: The system layer owns lease, deadman, limits and the stop latch.
+    - kind: operator_input
+      reference: JCHENG Robotics 生态 v1.0 计划执行书, 2026-12-17
+      note: Per-session operator authorization, supervised runs and site-confirmed safety conditions.
+business:
+  - id: throughput_target
+    statement: >-
+      Throughput is not set in v0.1.0. It must be derived from an
+      operator-accepted cycle-time budget before a threshold is declared.
+    verification: Unverified
+  - id: batch_traceability
+    statement: >-
+      Every future run must identify the scenario version, evaluation version,
+      protocol version and candidate manifest by hash; free-text claims are not accepted.
+    verification: Unverified
+  - id: part_and_fixture_identity
+    statement: >-
+      Part and fixture identifiers, the initial pose range and change conditions
+      are confirmed on site before any supervised trial and are currently unknown.
+    verification: Unverified
+environment:
+  - id: lighting_variation
+    statement: Diffuse indoor light is assumed; direct sunlight, hard shadows and flicker are outside the declared envelope.
+    verification: Unverified
+  - id: debris
+    statement: Small debris around the fixture is possible; its effect on seating and observation is not characterised.
+    verification: Unverified
+  - id: vibration
+    statement: The workcell is assumed stationary during a batch; external vibration is not characterised.
+    verification: Unverified
+  - id: human_access
+    statement: >-
+      The operator may enter the cell only when the system layer reports a
+      stopped and de-energised state, following the approved workcell manual.
+    verification: Unverified
+risks:
+  - id: pinch_points
+    severity: high
+    description: The arm and gripper create pinch points at the pick station and fixture.
+    mitigation: >-
+      Keep the arm envelope clear during a supervised run and rely on the
+      system-layer stop path; this platform has no e-stop, brake or self-collision model.
+  - id: edge_only_placement
+    severity: medium
+    description: The part may rest on the fixture edge without full seating.
+    mitigation: Count edge-only as a failure class; require independent reference judgment.
+  - id: slipped_after_release
+    severity: medium
+    description: The part may slip out of tolerance after release or during retreat.
+    mitigation: Judge after release and after retreat; record the slip as a failure class.
+  - id: stale_observation
+    severity: high
+    description: Acting on an old observation can target a moved or absent part.
+    mitigation: Make freshness a precondition and failure condition; the system layer remains the runtime authority.
+  - id: fixture_damage
+    severity: low
+    description: Misalignment can press the part against the locating fixture.
+    mitigation: Keep forces within the approved workcell bounds and stop on safety abort.
+safety_boundary:
+  statement: >-
+    This profile describes scenario constraints only. Runtime authority, lease,
+    deadman, limits and the stop latch remain in jcheng-system. A scenario
+    constraint is not a safety mechanism, and this repository has no path to
+    motion, devices or DDS.
+  owner: jcheng-system

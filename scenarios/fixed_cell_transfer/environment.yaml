@@ -1,0 +1,101 @@
+schema_version: jcheng.scenario.environment.v1
+id: fixed_cell_transfer.environment
+version: 0.1.0
+provenance:
+  author: JCHENG Robotics
+  created: 2026-12-17
+  updated: 2026-12-17
+  source_kind: design
+  sources:
+    - kind: internal_design
+      reference: docs/SCENARIO_MODEL.md
+      note: Declarative environment fields; dimensions are design targets, not measurements.
+    - kind: operator_input
+      reference: JCHENG Robotics 生态 v1.0 计划执行书, 2026-12-17
+      note: Fixed pick position, locating fixture and site-confirmed identifiers remain unknown.
+basis: design_target
+frames:
+  - name: cell
+    parent: world
+    note: Cell frame at the fixture front-centre, z=0 on the table; design declaration only.
+  - name: camera_optical
+    parent: cell
+    note: Fixed camera optical frame; calibration is provided by the site, not here.
+  - name: robot_base
+    parent: cell
+    note: Arm base frame; mounting offset must be measured during site admission.
+stations:
+  - id: pick_station
+    kind: pick
+    frame: cell
+    pose:
+      x_m: 0.30
+      y_m: 0.00
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.10
+      y_m: 0.10
+    note: Fixed pick position holding one named part; part and fixture IDs are site-confirmed.
+  - id: placement_fixture
+    kind: drop
+    frame: cell
+    pose:
+      x_m: 0.35
+      y_m: 0.25
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.08
+      y_m: 0.08
+    note: Locating fixture with a measurable slip fit; exact geometry and clearance are site-confirmed.
+  - id: inspection_station
+    kind: inspection
+    frame: cell
+    pose:
+      x_m: 0.15
+      y_m: -0.25
+      z_m: 0.00
+      yaw_deg: 0.0
+    footprint_m:
+      x_m: 0.10
+      y_m: 0.10
+    note: Optional staging area for a second view; not required by v0.1.0.
+zones:
+  - id: robot_envelope
+    kind: restricted
+    frame: cell
+    description: Space swept by the arm; a human inside is a failure condition handled by the system layer.
+  - id: operator_zone
+    kind: human
+    frame: cell
+    description: Operator standing area outside the arm envelope.
+  - id: fixture_exclusion
+    kind: exclusion
+    frame: cell
+    description: Fixture and pick station are fixed within a batch; relocation invalidates observations.
+lighting:
+  classes:
+    - normal
+    - bright
+  note: Diffuse indoor lighting assumed; direct sunlight or hard shadows are outside the declared envelope.
+surfaces:
+  - id: pick_surface
+    material: matte polymer
+    note: Assumed to separate the part from the background; actual finish must be verified on site.
+  - id: fixture_surface
+    material: machined polymer
+    note: Assumed locating surfaces; actual geometry and tolerance must be measured on site.
+constraints:
+  - id: table_height
+    statement: The work surface is assumed at 0.75 m above the floor; measure it before device matching.
+    verification: Unverified
+  - id: overhead_clearance
+    statement: At least 0.55 m of clear space above the stations is assumed for the camera and arm.
+    verification: Unverified
+  - id: cell_footprint
+    statement: The declared cell fits within a 0.80 m by 0.80 m footprint, excluding the operator zone.
+    verification: Unverified
+  - id: fixed_station_pose
+    statement: Stations and fixture do not move within a batch; a moved station invalidates the observation.
+    verification: Unverified

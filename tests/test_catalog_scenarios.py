@@ -18,7 +18,7 @@ from jcheng_scenarios.loader import load_yaml
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = yaml.safe_load((ROOT / "registry.yaml").read_text(encoding="utf-8"))
 SCENARIO_IDS = [entry["id"] for entry in REGISTRY["scenarios"]]
-NEW_SCENARIO_IDS = ("reagent_transfer", "merchandise_organizing")
+NEW_SCENARIO_IDS = ("reagent_transfer", "merchandise_organizing", "fixed_cell_transfer")
 DELIVERY = {"Complete", "In progress", "Planned", "Not started"}
 VERIFICATION = {"Verified", "Partially verified", "Unverified", "Inconclusive"}
 PROFILE_FILES = (

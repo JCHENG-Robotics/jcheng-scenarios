@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- Draft scenario `fixed_cell_transfer` (0.1.0): declarative single-part
+  fixed-cell transfer with locating-fixture seating, release and retreat.
+  Device-agnostic; all parameters and thresholds remain unverified design
+  declarations and site identifiers are unconfirmed.
+
 ## [0.1.1] — 2026-12-03
 
 ### Fixed
