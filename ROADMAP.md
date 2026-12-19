@@ -1,8 +1,9 @@
 # jcheng-scenarios roadmap
 
-> Status: **v0.1.1** as of 2026-12-03; catalog version `0.1.0`. The registry,
+> Status: **v0.1.1** as of 2026-12-17; catalog version `0.1.0`. The registry,
 > eight schemas and the offline validator are complete for the three admitted
-> scenarios; canonical
+> scenarios plus the draft `fixed_cell_transfer` 0.1.0 (In progress,
+> Unverified); canonical
 > hashing, the requirements artifact and offline compatibility matching pass.
 > Nothing is integrated with another repository and no scenario has been
 > evaluated; the 2026-12-01 lab pick/place task record only links external
@@ -21,6 +22,7 @@
 | `ore_sorting` reference scenario (7 YAML documents) | In progress | Unverified | [scenarios/ore_sorting/](scenarios/ore_sorting/scenario.yaml) |
 | `reagent_transfer` laboratory scenario (7 YAML documents) | In progress | Unverified | [scenarios/reagent_transfer/](scenarios/reagent_transfer/scenario.yaml); linked task record [evidence/integration_20261201_reagent_pick_place/](evidence/integration_20261201_reagent_pick_place/README.md) |
 | `merchandise_organizing` retail scenario (7 YAML documents) | In progress | Unverified | [scenarios/merchandise_organizing/](scenarios/merchandise_organizing/scenario.yaml) |
+| `fixed_cell_transfer` draft scenario (0.1.0, 7 YAML documents) | In progress | Unverified | [scenarios/fixed_cell_transfer/](scenarios/fixed_cell_transfer/scenario.yaml); parameters/thresholds are unverified design declarations and site identifiers are unconfirmed |
 | Applications / simulation / benchmark integration | Not started | Unverified | `scenario.yaml` consumer rows |
 | Evaluation thresholds or results | Not started | Unverified | `evaluation.yaml` metrics are `not_set` |
 | Hardware validation | Not started | Unverified | No device or motion path |
@@ -30,7 +32,7 @@
 | Milestone | Scope | State | Exit criterion | Evidence |
 |---|---|---|---|---|
 | M0 | Repository admission, SCEN layer statement, four-document set, gate and CI | Complete | `bash scripts/check_repo_gate.sh` passes locally and in CI | [evidence/20261127_scaffold/](evidence/20261127_scaffold/README.md) |
-| M1 (v0.1.x) | Scenario registry, scenario/environment/semantic/task/capability/operational/evaluation schemas, offline validator, three admitted scenarios | Complete | Three registered scenarios validate with zero errors; negative fixtures fail closed | `tests/`, `registry.yaml` |
+| M1 (v0.1.x) | Scenario registry, scenario/environment/semantic/task/capability/operational/evaluation schemas, offline validator, three admitted scenarios plus the draft `fixed_cell_transfer` | Complete | Four registered scenarios validate with zero errors (24 profiles); negative fixtures fail closed | `tests/`, `registry.yaml` |
 | M2 (v0.2.x) | Domain semantic modeling: richer ontology, task variables, environment assets as declarations, constraint taxonomy | In progress | Three scenarios reuse the vocabulary without a schema or runtime change; the richer ontology and task variables remain open | `tests/test_catalog_scenarios.py`, `registry.yaml` |
 | M3 (v0.3.x) | Capability requirements matched offline against versioned device profiles | In progress — the `contracted` vocabulary and an offline matcher exist; the cross-repository device-profile schema and a compatibility matrix remain | Matching report lists satisfied, unsatisfied and unknown requirements; no device is claimed compatible without evidence | `compatibility.py`; `tests/test_compatibility.py`; [CAPABILITY_MATCHING.md](docs/CAPABILITY_MATCHING.md) |
 | M4 (v0.4.x) | Controlled integration with Applications, Simulation and Benchmark | Planned | Each consumer reads a pinned scenario version through an accepted contract or a documented local adapter; no runtime executor appears here | — |
@@ -49,9 +51,9 @@ authored with traceable provenance and reviewed.
 | `warehouse` | Logistics | Not started | No directory until M2 accepts the task and environment model |
 | `manufacturing` | Industrial assembly | Not started | No directory until M3 defines device-capability matching |
 
-Three scenarios are registered in v0.1.0: `ore_sorting`, `reagent_transfer` and
-`merchandise_organizing`. `shopping_mall`, `warehouse` and `manufacturing` remain
-candidates.
+Four scenarios are registered in v0.1.0: `ore_sorting`, `reagent_transfer`,
+`merchandise_organizing` and the draft `fixed_cell_transfer` 0.1.0.
+`shopping_mall`, `warehouse` and `manufacturing` remain candidates.
 
 ## Next
 

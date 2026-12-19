@@ -11,7 +11,11 @@ All notable changes to this project are documented here. Format based on
 - Draft scenario `fixed_cell_transfer` (0.1.0): declarative single-part
   fixed-cell transfer with locating-fixture seating, release and retreat.
   Device-agnostic; all parameters and thresholds remain unverified design
-  declarations and site identifiers are unconfirmed.
+  declarations and site identifiers are unconfirmed ([#16](https://github.com/JCHENG-Robotics/jcheng-scenarios/pull/16), 2026-12-17).
+- Documentation sync (2026-12-17): README, roadmap and acceptance record the
+  draft scenario; catalog validation reports 4 scenarios, 24 profiles, 0 errors
+  and the local suite is 168 tests. No consumer integration or evaluation
+  exists; the scenario stays In progress / Unverified.
 
 ## [0.1.1] — 2026-12-03
 

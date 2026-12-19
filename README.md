@@ -10,8 +10,9 @@ It is a SCEN-layer repository outside the runtime dependency graph: it has no
 ROS node, no DDS domain, no device access, no task executor and no path to
 motion.
 
-> Status: **Experimental** as of 2026-12-03, v0.1.1. Three admitted scenarios
-> (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`) exist. The
+> Status: **Experimental** as of 2026-12-17, v0.1.1. Four registered scenarios
+> exist: `ore_sorting`, `reagent_transfer`, `merchandise_organizing` and the
+> draft `fixed_cell_transfer` 0.1.0 (In progress, Unverified). The
 > scenario catalog version stays `0.1.0` (`CATALOG_VERSION`) and is decoupled
 > from the repository version. Every parameter is a design declaration, not a
 > measurement. No scenario is matched
@@ -19,7 +20,10 @@ motion.
 > 2026-12-01 lab-bench tray pick/place task record is linked to
 > `reagent_transfer` from `evidence/integration_20261201_reagent_pick_place/`;
 > it is external cross-repository evidence, not a scenario result, and it
-> changes no declaration or consumer state.
+> changes no declaration or consumer state. The 2026-12-17
+> `fixed_cell_transfer` draft declares a locating-fixture single-part transfer
+> only; its parameters and thresholds are unverified design declarations and
+> site identifiers remain unconfirmed.
 > English canonical; the Chinese README is a translation.
 
 ## Scope and boundary
@@ -62,14 +66,15 @@ The layer boundaries and consumers are in [docs/SCEN_LAYER.md](docs/SCEN_LAYER.m
 ```text
 jcheng-scenarios/
 ├── capability.yaml            # canonical v1 manifest: offline class, no hardware
-├── registry.yaml              # scenario registry (three entries)
+├── registry.yaml              # scenario registry (four entries)
 ├── SCHEMA_OWNERSHIP.md        # schema owner, status, consumers, promotion triggers
 ├── schemas/                   # eight versioned JSON Schemas
 ├── scenarios/
 │   ├── README.md              # catalog rules and candidate policy
 │   ├── ore_sorting/           # reference scenario (7 YAML documents)
 │   ├── reagent_transfer/      # laboratory transfer scenario (7 YAML documents)
-│   └── merchandise_organizing/ # retail shelf scenario (7 YAML documents)
+│   ├── merchandise_organizing/ # retail shelf scenario (7 YAML documents)
+│   └── fixed_cell_transfer/   # draft fixed-cell transfer scenario (7 YAML documents)
 ├── src/jcheng_scenarios/      # loader, schema validation, registry, hashing, requirements, compatibility, CLI
 ├── tests/                     # contract, schema, registry, CLI, content, compatibility, boundary, docs
 ├── docs/                      # architecture, layer, model, source of truth, audit, dependencies
@@ -112,6 +117,8 @@ device capability document offline; a pass is never a deployment authorization.
 | Repository gate, schema validation and link checks | L0 | Verified | [evidence/20261127_scaffold/gate.txt](evidence/20261127_scaffold/gate.txt); [catalog expansion](evidence/validation_20261129_catalog/gate.txt) |
 | Unit, registry, CLI and content tests | L1 | Verified | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt); [catalog expansion](evidence/validation_20261129_catalog/pytest.txt) |
 | Three admitted scenarios validate (3 scenarios, 18 profiles, 0 errors) | L0 | Verified | [evidence/validation_20261129_catalog/](evidence/validation_20261129_catalog/README.md) |
+| Four registered scenarios validate (4 scenarios, 24 profiles, 0 errors) | L0 | Verified (local gate 2026-12-17) | `registry.yaml`; `tests/test_schemas.py`; `scripts/check_repo_gate.sh` |
+| Draft `fixed_cell_transfer` 0.1.0 declares a locating-fixture single-part transfer with no device identifiers or results | L1 | Verified (runnable tests 2026-12-17): all parameters remain `Unverified` design declarations, site identifiers unconfirmed | `scenarios/fixed_cell_transfer/`; `tests/test_catalog_scenarios.py` |
 | Requirements artifact and offline compatibility matching | L1 | Verified | `tests/test_requirements.py`, `tests/test_compatibility.py` |
 | Lab and retail scenario content obeys the declaration rules | L1 | Verified | `tests/test_catalog_scenarios.py`; [catalog expansion](evidence/validation_20261129_catalog/pytest.txt) |
 | Scenario loaded by applications, simulation or benchmark | L2–L4 | Not applicable | No integration exists in v0.1.0 |

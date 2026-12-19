@@ -7,14 +7,16 @@ JCHENG Robotics 生态的声明式场景库。它把机器人应用场景——�
 本仓库属于 SCEN 层，位于运行时依赖图之外：没有 ROS 节点、没有 DDS 域、没有设备访问、
 没有任务执行器，也没有通向运动的路径。
 
-> 状态：**实验性**，截至 2026-12-03，v0.1.1；场景目录版本保持 `0.1.0`
+> 状态：**实验性**，截至 2026-12-17，v0.1.1；场景目录版本保持 `0.1.0`
 > （`CATALOG_VERSION`），与仓库版本解耦。当前有 `ore_sorting`、
-> `reagent_transfer` 与 `merchandise_organizing` 三个已登记场景；所有参数都是
+> `reagent_transfer`、`merchandise_organizing` 以及草稿场景
+> `fixed_cell_transfer` 0.1.0（In progress、Unverified）四个已登记场景；所有参数都是
 > 设计声明，不是测量值。没有任何场景匹配到已验证的设备描述、被其他仓库加载
 > 或被执行评测。2026-12-01 的实验室台面托盘抓放任务记录在
 > `evidence/integration_20261201_reagent_pick_place/` 中关联到
 > `reagent_transfer`；它是跨仓库外部证据，不是场景结果，不改变任何声明或
-> 消费者状态。
+> 消费者状态。2026-12-17 的 `fixed_cell_transfer` 草稿仅声明定位夹具单件搬运；
+> 其参数与阈值均为未验证的设计声明，站点标识仍未确认。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ## 范围与边界
@@ -56,7 +58,7 @@ JCHENG Robotics 生态的声明式场景库。它把机器人应用场景——�
 ```text
 jcheng-scenarios/
 ├── capability.yaml            # 准入清单：SCEN 层，无硬件
-├── registry.yaml              # 场景注册表（三个场景）
+├── registry.yaml              # 场景注册表（四个场景）
 ├── schemas/                   # 8 份带版本的 JSON Schema
 ├── scenarios/
 │   ├── README.md              # 目录规则与候选场景政策
@@ -100,6 +102,8 @@ bash scripts/check_repo_gate.sh
 | 仓库门禁、Schema 校验与链接检查 | L0 | Verified | [evidence/20261127_scaffold/gate.txt](evidence/20261127_scaffold/gate.txt) |
 | 单元、注册表、CLI 与内容测试 | L1 | Verified | [evidence/20261127_scaffold/pytest.txt](evidence/20261127_scaffold/pytest.txt) |
 | 三个已登记场景通过校验（3 场景、18 个 profile、0 错误） | L0 | Verified | [evidence/validation_20261129_catalog/](evidence/validation_20261129_catalog/README.md) |
+| 四个已登记场景通过校验（4 场景、24 个 profile、0 错误） | L0 | Verified（2026-12-17 本地门禁） | `registry.yaml`；`tests/test_schemas.py`；`scripts/check_repo_gate.sh` |
+| 草稿 `fixed_cell_transfer` 0.1.0 声明定位夹具单件搬运，不含设备标识或结果 | L1 | Verified（2026-12-17 本地测试）：所有参数仍为 `Unverified` 设计声明，站点标识未确认 | `scenarios/fixed_cell_transfer/`；`tests/test_catalog_scenarios.py` |
 | requirements 文档与离线兼容性匹配 | L1 | Verified | `tests/test_requirements.py`、`tests/test_compatibility.py` |
 | 被 applications、simulation 或 benchmark 加载 | L2–L4 | Not applicable | v0.1.0 没有集成 |
 | 硬件执行或测量 | L5 | Not applicable | 没有设备或运动路径 |
