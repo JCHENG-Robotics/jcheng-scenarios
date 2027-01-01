@@ -10,6 +10,8 @@ It is a SCEN-layer repository outside the runtime dependency graph: it has no
 ROS node, no DDS domain, no device access, no task executor and no path to
 motion.
 
+> **Current Hardware Focus (2027-01-01):** Target platforms are **AgileX NERO** and **PiPER X** only. Non-cell / ArmPi / AR5 scenarios remain frozen declarations.
+>
 > Status: **Experimental** as of 2026-12-17, v0.1.1. Four registered scenarios
 > exist: `ore_sorting`, `reagent_transfer`, `merchandise_organizing` and the
 > draft `fixed_cell_transfer` 0.1.0 (In progress, Unverified). The
