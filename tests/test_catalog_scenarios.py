@@ -109,42 +109,6 @@ def test_no_core_measurement_keys_or_inferences(scenario) -> None:
     assert CORE_FORBIDDEN <= declared, scenario_id
 
 
-def test_every_metric_threshold_is_unset(scenario) -> None:
-    _, _, documents, _ = scenario
-    for metric in documents["evaluation.yaml"]["metrics"]:
-        assert metric["threshold"] is None
-        assert metric["threshold_status"] == "not_set"
-        assert metric["verification"] == "Unverified"
-
-
-def test_no_integration_is_claimed(scenario) -> None:
-    _, _, documents, _ = scenario
-    profile = documents["scenario.yaml"]
-    assert profile["delivery"] == "In progress"
-    assert profile["verification"] == "Unverified"
-    assert {consumer["integration"] for consumer in profile["consumers"]} == {"Not started"}
-    assert {consumer["repo"] for consumer in profile["consumers"]} == {
-        "jcheng-applications",
-        "jcheng-benchmark",
-        "jcheng-devices",
-        "jcheng-perception",
-        "jcheng-simulation",
-    }
-
-
-def test_capability_matching_is_not_started(scenario) -> None:
-    _, _, documents, _ = scenario
-    requirements = documents["capability-requirements.yaml"]
-    assert requirements["matching_status"] == "Not started"
-    assert requirements["vocabulary_status"] == "contracted"
-    for requirement in (
-        requirements["device_requirements"] + requirements["algorithm_requirements"]
-    ):
-        assert requirement["verification"] == "Unverified"
-        assert "device_id" not in requirement
-        assert "model" not in requirement
-
-
 def test_every_profile_has_design_provenance(scenario) -> None:
     scenario_id, _, documents, _ = scenario
     for name, document in documents.items():

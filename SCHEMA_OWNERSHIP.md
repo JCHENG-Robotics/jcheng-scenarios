@@ -33,6 +33,6 @@
 
 ## Related
 
-- [SCEN layer and consumers](SCEN_LAYER.md)
-- [Scenario model](SCENARIO_MODEL.md)
+- [SCEN layer and consumers](docs/SCEN_LAYER.md)
+- [Scenario model](docs/SCENARIO_MODEL.md)
 - [Boundary specification](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md)
