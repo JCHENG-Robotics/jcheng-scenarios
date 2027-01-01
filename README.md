@@ -144,8 +144,8 @@ or a task acceptance result. Limits are listed in [ACCEPTANCE.md](ACCEPTANCE.md)
 
 ## License
 
-No `LICENSE` file ships until the organization license review closes; see
-[LICENSE-REVIEW.md](LICENSE-REVIEW.md).
+MIT; see [LICENSE](LICENSE). Third-party dependencies keep their own
+licenses; the inventory is in [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
 
 ## Related
 

@@ -126,7 +126,7 @@ Schema 通过不等于安全认证、设备兼容性声明或任务验收结果�
 
 ## 许可证
 
-在组织许可证评审结束前，本仓库不提供 `LICENSE` 文件；见
+MIT，见 [LICENSE](LICENSE)。第三方依赖保留各自的许可证，清单见
 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
 
 ## 相关文档
