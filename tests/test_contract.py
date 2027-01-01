@@ -87,9 +87,9 @@ def test_capability_manifest_is_canonical_offline() -> None:
     assert manifest["name"] == "jcheng-scenarios"
     assert manifest["version"] == "0.1.1"
     assert manifest["contract"] == {
-        "interfaces": ">=0.3,<0.4",
+        "interfaces": ">=0.9,<0.10",
         "contract_hash": (
-            "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
+            "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
         ),
         "system_api": ">=0.1,<0.2",
     }
@@ -126,10 +126,10 @@ def test_every_schema_is_declared_in_schema_ownership() -> None:
         assert "none;" in line, line
 
 
-def test_no_license_before_review() -> None:
-    assert not (ROOT / "LICENSE").exists()
+def test_license_is_present() -> None:
+    lic = ROOT / "LICENSE"
+    assert lic.exists() and "MIT License" in lic.read_text(encoding="utf-8")
     text = (ROOT / "LICENSE-REVIEW.md").read_text(encoding="utf-8")
-    assert "does **not** ship a `LICENSE`" in text
 
 
 def test_no_model_weights_or_recorded_bags() -> None:
