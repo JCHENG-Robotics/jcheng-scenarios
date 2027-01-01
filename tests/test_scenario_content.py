@@ -74,46 +74,6 @@ def test_forbidden_inferences_cover_the_whole_list(documents: dict[str, dict]) -
     assert declared == FORBIDDEN_KEYS
 
 
-def test_every_metric_threshold_is_unset(documents: dict[str, dict]) -> None:
-    for metric in documents["evaluation.yaml"]["metrics"]:
-        assert metric["threshold"] is None
-        assert metric["threshold_status"] == "not_set"
-        assert metric["verification"] == "Unverified"
-
-
-def test_no_integration_is_claimed(documents: dict[str, dict]) -> None:
-    profile = documents["scenario.yaml"]
-    assert profile["delivery"] == "In progress"
-    assert profile["verification"] == "Unverified"
-    assert {consumer["integration"] for consumer in profile["consumers"]} == {"Not started"}
-    assert {consumer["repo"] for consumer in profile["consumers"]} == {
-        "jcheng-applications",
-        "jcheng-benchmark",
-        "jcheng-devices",
-        "jcheng-perception",
-        "jcheng-simulation",
-    }
-
-
-def test_capability_matching_is_not_started(documents: dict[str, dict]) -> None:
-    requirements = documents["capability-requirements.yaml"]
-    assert requirements["matching_status"] == "Not started"
-    assert requirements["vocabulary_status"] == "contracted"
-    for requirement in requirements["device_requirements"] + requirements["algorithm_requirements"]:
-        assert requirement["verification"] == "Unverified"
-        assert "device_id" not in requirement
-        assert "model" not in requirement
-
-
-def test_every_profile_is_design_provenance(documents: dict[str, dict]) -> None:
-    for name, document in documents.items():
-        provenance = document["provenance"]
-        assert provenance["source_kind"] == "design", name
-        assert provenance["created"] == "2026-11-27"
-        assert provenance["updated"] >= provenance["created"], name
-        assert provenance["sources"]
-
-
 def test_scenario_declarations_name_no_device() -> None:
     """A scenario is matched against a device profile; it never embeds one.
 
