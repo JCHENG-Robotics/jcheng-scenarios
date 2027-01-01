@@ -1,10 +1,8 @@
-# License review — pending
+# License review
 
-This repository does **not** ship a `LICENSE` file. Copyright is reserved; the
-JCHENG-Robotics license review is in progress, consistent with `.github`,
-`jcheng-interfaces`, `jcheng-system`, `jcheng-perception`, `jcheng-ops`,
-`jcheng-studio`, `jcheng-applications`, `jcheng-learning`, `jcheng-teleop` and
-`jcheng-simulation`.
+Original code and documentation in this repository are **MIT** (owner decision,
+2027-01-01); see [LICENSE](LICENSE). Third-party dependencies keep their own
+licenses.
 
 ## What is in this repository
 

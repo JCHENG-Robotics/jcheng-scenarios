@@ -11,7 +11,7 @@ Each candidate is assessed for:
 1. **Problem fit** — does it solve a problem this repository actually has?
 2. **Architecture fit** — does it keep the repository offline, file-based and
    outside the runtime graph?
-3. **Licence** — is reuse compatible with the open ecosystem licence review?
+3. **Licence** — is reuse compatible with this repository's MIT licence?
 4. **Operational cost** — runtime weight, attack surface, maintenance and
    supply-chain risk.
 5. **Evidence** — is the claim from a primary source (official repository,
@@ -100,10 +100,10 @@ reviewers.
 
 ## 7. Licence position
 
-The organization licence review is open, so this repository ships no `LICENSE`
-file. Adopting ideas and specifications is allowed; copying code is not approved
-until the review and copyright holder are settled. A future
-`THIRD_PARTY_NOTICES.md` is required if any code or notice is incorporated.
+This repository is MIT; see [LICENSE](../LICENSE). Adopting ideas and
+specifications is allowed; copying third-party code needs its own licence review
+first. A future `THIRD_PARTY_NOTICES.md` is required if any code or notice is
+incorporated.
 
 ## 8. Sources
 
